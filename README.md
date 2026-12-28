@@ -14,7 +14,7 @@ It reads external UTF-8 text files and replaces hard-coded English in the dk2ml 
 dk2ml/            dk2ml API v3 headers (dk2ml.h, dk2ml.hpp), required to build
 LICENSE        non-commercial open-source attribution license (bilingual)
 src/
-  Plugin.cpp      dk2ml plugin entry, hook registration, options, language detection, hot reload
+  Plugin.cpp      dk2ml plugin entry, hook registration, options, language detection, manual reload
   translator/
     TranslationTable.h/.cpp    translation file parsing, validation, lookup, string pool
     XmlRewriter.h/.cpp         GUI XML text attribute rewriting + unmatched-string callback
@@ -55,7 +55,7 @@ Priority, highest first:
 2. Current game language: first enabled `mods/localization_*` package in `%LOCALAPPDATA%\KillHouseGames\DoorKickers2\options.xml` (e.g. `localization_chinese_simplified` → `zh`)
 3. Fallback `en` (no translation, original text preserved)
 
-You can also pick a language from the **Translation** dropdown in the Modloader settings page (writes `language.ini` and hot-reloads immediately).
+You can also pick a language from the **Translation** dropdown in the Modloader settings page (writes `language.ini` and reloads immediately).
 
 ### 1.3 Where translation files go
 
@@ -66,7 +66,7 @@ Two directories are read with identical syntax; **the user directory loads last 
 
 On the normal Steam build the player override directory is `%LOCALAPPDATA%\KillHouseGames\DoorKickers2\dk2ml\dk2_i18n\translations\<language>\`. The sandboxed build (`DoorKickers2_sandbox.exe`) redirects `%LOCALAPPDATA%` into its package folder, so the directory becomes `%LOCALAPPDATA%\Packages\killhousegames.doorkickers2.sandbox\AC\KillHouseGames\DoorKickers2\dk2ml\dk2_i18n\translations\<language>\`. Click **Open translations folder** in the settings page to open the exact path.
 
-Edits hot-reload automatically within ~1.5 seconds, or click **Reload translations** in the settings page. No game restart needed. A reload also clears the collected untranslated-string list, so the untranslated count in the status line reflects the new translation files.
+Edits are **not** auto-reloaded: click **Reload translations** in the settings page after editing `.txt` files. No game restart needed. A reload also clears the collected untranslated-string list, so the untranslated count in the status line reflects the new translation files.
 
 ### 1.4 File format
 
@@ -101,9 +101,16 @@ Click **Export all mod texts** in the Modloader **Translation Framework** sectio
 | `by_mod\<modID>.txt` | Same template split per mod, for dividing work among translators |
 | `README.txt` | Notes on the exported files |
 
-Unmatched UI strings (XML and ImGui) are written, grouped by origin, to `translations\missing_keys.txt` and `missing_keys.tsv` (with source module and hit count). The files are rewritten only when a new unmatched string appears (or after a reload); repeated hits just increase the hit count. You can also click **Export missing keys** to flush hit counts immediately. `missing_keys.txt` uses `"source"=` lines, so it can be renamed and used directly as a translation file. Generated exports are excluded from the hot-reload signature to avoid reload loops.
+Clicking **Export missing keys** scans every enabled mod statically (no need to visit every screen in-game) and merges runtime hits into:
 
-Automatic noise filters keep pure readouts (number + unit like `1.0 cm`, key names like `Page Down`/`Key 0x00`, hex tokens, `<...>` placeholders, mod-manifest info lines) out of `missing_keys`. To hide more, create `translations\ignore.txt` in the player override directory: one substring per line, `#` starts a comment; any observed string containing a listed substring is skipped. `ignore.txt` itself is not loaded as a translation pack.
+| File | Purpose |
+| --- | --- |
+| `missing_keys.txt` | All untranslated UI source strings grouped by mod, `"source"=` lines ready to fill in |
+| `missing_keys.tsv` | UTF-8 BOM with mod, origin, context and hit count |
+| `missing_by_mod\<modID>.txt` | Per-mod `"source"=` templates |
+| `missing_localization.txt` | Enabled-mod `@key` entries with an English source and no localized value |
+
+Only strings from an enabled mod's own DLL/XML are observed at runtime. Game dynamic text (save timestamps, mod/campaign titles), dk2ml key names and option values, already-localized text, numeric readouts and CRT/API symbols are filtered out. New runtime misses refresh the status line only; missing-key export runs on demand via **Export missing keys**. Prefer event-driven updates (button clicks, observation events, state changes) over periodic timers or polling; generated outputs are never loaded as translation files. To hide more, create `translations\ignore.txt` in the player override directory: one substring per line, `#` starts a comment; any observed string containing a listed substring is skipped. `ignore.txt` itself is not loaded as a translation pack.
 
 ### 1.6 Notes for mod authors
 
@@ -190,7 +197,7 @@ DK2ML_EXPORT int DK2ML_PluginInit(const DK2ML_API* api, const DK2ML_PluginInfo* 
 
 | Module | Responsibility |
 | --- | --- |
-| `src/Plugin.cpp` | `DK2ML_PluginInit` entry; `SetupPaths` resolves mod/user directories; `InstallHooks` registers XML, ImGui, `StaticText::ChangeText` hooks; `ObserveHook` attributes a miss to the calling DLL/mod via the return address; `AddOptions` registers the language dropdown, reload and export buttons; `OnFrame` checks file signatures and hot-reloads |
+| `src/Plugin.cpp` | `DK2ML_PluginInit` entry; `SetupPaths` resolves mod/user directories; `InstallHooks` registers XML, ImGui, `StaticText::ChangeText` hooks; `ObserveHook` attributes a miss to the calling DLL/mod via the return address; `AddOptions` registers the language dropdown, reload and export buttons; `OnFrame` refreshes the status line only when new misses are observed (event-driven, no periodic timers); reload and export run on button events |
 | `TranslationTable` | Parses `"source"=translation` and `@key=English` files, validates placeholders / `##` suffixes, applies load-order overrides, and stores translations in a process-lifetime pool for pointer stability |
 | `XmlRewriter` | Scans UTF-8 XML for `text`/`tooltip` attributes only, rewrites hits, and forwards unmatched strings to `TranslationCatalog` via a callback. In place-only mode (game-owned buffers) translations longer than the source are skipped and reported |
 | `TranslationCatalog` | Parses `pathN` entries in `options.xml` to find all enabled mods, scans `localization/*.txt`, GUI XML (`text`/`tooltip`, matching what the rewriter applies) and `.rdata` strings of `native/*.dll`, merges runtime observations, filters symbols/paths/CRT/font-test samples and runtime readout noise, and exports `catalog.tsv`, `template.txt`, `by_mod/*.txt` and `missing_keys.*` |
@@ -198,13 +205,13 @@ DK2ML_EXPORT int DK2ML_PluginInit(const DK2ML_API* api, const DK2ML_PluginInfo* 
 ### 3.3 Common extensions
 
 - **Add a translatable ImGui entry**: add the symbol to the `IMGUI_HOOK*` table in `Plugin.cpp` and handle it in `ImGuiTextPre` (or `ImGuiVarargTextPre`); look up with `LookupCString` and pass misses to `ObserveHook`.
-- **Add a translation source**: extend the load directory list in `TranslationTable` or `TranslationCatalog::BuildCatalog`, and update `IsGeneratedOutput` so generated files never trigger reloads.
+- **Add a translation source**: extend the load directory list in `TranslationTable` or `TranslationCatalog::BuildCatalog`, and update `IsGeneratedOutput` so generated outputs are never loaded as translation files.
 - **Add an option**: construct a `DK2ML_Option` in `AddOptions` (UTF-8, 512-byte limit on label/tooltip) and add its Chinese text to `mod/translations/zh/00_core.txt`.
 
 ### 3.4 Pitfalls to respect
 
 - **Heap ownership**: game XML buffers are freed with the game's CRT heap. Only buffers allocated by `dk2ml.dll` (VirtualAlloc, never freed) may be swapped for a larger pointer. Otherwise rewrite in place and never exceed the original length, or the game will crash.
-- **Translation pointer lifetime**: the game may hold string pointers indefinitely, so translations live in a pool that is never freed; hot reload rebuilds the lookup table only.
+- **Translation pointer lifetime**: the game may hold string pointers indefinitely, so translations live in a pool that is never freed; a manual reload rebuilds the lookup table only.
 - **No game objects during init**: `DK2ML_PluginInit` runs before game objects exist; use bindings and hooks only inside callbacks.
 - **Diagnostics**: plugin status, missing symbols and rejected entries are logged to `%LOCALAPPDATA%\KillHouseGames\DoorKickers2\dk2ml\dk2ml.log`.
 

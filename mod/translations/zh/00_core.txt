@@ -47,10 +47,10 @@
 # DK2 Translation Framework's own settings row
 "Translation Framework"=翻译框架
 "Translation"=翻译包
-"Switch translation pack and reload it immediately without restarting"=切换翻译包并立即热重载，无需重启游戏
+"Switch translation pack and reload it immediately without restarting"=切换翻译包并立即重新加载，无需重启游戏
 "Auto (game language)"=自动（跟随游戏语言）
 "Reload translations"=重新加载翻译
-"Reloads translation files from disk without restarting the game"=从磁盘重新加载翻译文件，无需重启游戏
+"Click after editing .txt files to reload translations from disk without restarting"=编辑 .txt 后点击此项，从磁盘重新加载翻译，无需重启游戏
 "Open translations folder"=打开翻译文件夹
 "Open the user translations folder, where you can add or edit <lang>/*.txt files"=打开用户翻译文件夹，可在其中添加或编辑 <lang>/*.txt 文件
 "Export all mod texts"=导出所有模组文本

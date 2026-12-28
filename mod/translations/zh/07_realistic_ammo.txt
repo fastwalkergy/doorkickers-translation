@@ -79,3 +79,22 @@
 "Reset All Sliders to Default"=全部滑块恢复默认
 "Resets every reserve count, mobility, and concealment slider back to its default value."=将所有备弹数量、机动性与隐蔽性滑块恢复为默认值。
 " reserve (1 loaded)"= 备弹（已装填 1 发）
+"Add 40mm GL round"=增加 40mm 榴弹
+"Add item"=增加物品
+"Remove 40mm GL round"=减少 40mm 榴弹
+"Remove item"=减少物品
+"Support Gear 1 item count"=支援装备 1 物品数量
+"Underbarrel GL reserve 40mm rounds (0-12, on top of 1 loaded)"=下挂榴弹发射器备用 40mm 榴弹数（0-12，不含已装填的 1 发）
+"Utility Pouch 1 item count"=工具包 1 物品数量
+"Utility Pouch 2 item count"=工具包 2 物品数量
+"Applied in-mission mobility delta=%+d%% (move=%d%%, turn=%d%%)"=任务中应用机动性变化=%+d%%（移动=%d%%，转向=%d%%）
+"Applied in-mission move speed fallback delta=%+d%% (mul=%.2f)"=任务中应用移动速度回退变化=%+d%%（系数=%.2f）
+"Erased Era %s preset #%d RAC counts"=已清除 Era %s 预设 #%d 的真实弹药计数
+"Firearm"=枪械
+"Local"=本地
+"Primary"=主武器
+"Secondary"=副武器
+"Section"=分队
+"Team"=团队
+"UBGL"=下挂榴弹
+"Unit"=单位

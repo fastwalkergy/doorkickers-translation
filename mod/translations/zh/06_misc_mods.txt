@@ -36,3 +36,21 @@
 
 # Tilted Camera AO Shadow Fix
 "Tilted Camera AO"=倾斜镜头 AO 修复
+"DK2 Click to Move"=DK2 点击移动
+"Path"=路径
+"Pathfinder"=寻路器
+"Sleep"=休眠
+"Waypoints"=路径点
+"Local test"=本地测试
+"BLEND"=混合
+"SOLID"=实体
+"UI only"=仅 UI
+"Tier"=档位
+"A trooper holding a gun with an MT-THERM or MT-SPECTRE thermal sight sees enemies through smoke; they do not see him. Changes gameplay: in co-op every player needs it."=持枪装配 MT-THERM 或 MT-SPECTRE 热成像瞄具的队员可透过烟雾看到敌人，而敌人看不到他。会改变玩法：合作模式中每位玩家都需要装备。
+"C4 OFF: a game name it needs is missing (see the lines above)"=C4 关闭：缺少所需的游戏符号名称（见上方日志）
+"C4 ready: \"%s\" sets off the same trooper's \"%s\""=C4 就绪：\"%s\" 引爆同一名队员的 \"%s\"
+"Equipment"=装备
+"Grenade"=手雷
+"MT C4"=MT C4
+"MT C4 Detonator"=MT C4 起爆器
+"MT Claymore"=MT 阔刀地雷

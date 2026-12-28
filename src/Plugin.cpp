@@ -19,9 +19,11 @@
 #include <cstring>
 #include <cwchar>
 #include <cwctype>
+#include <exception>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
+#include <new>
 #include <sstream>
 #include <set>
 #include <string>
@@ -48,9 +50,7 @@ fs::path g_configTranslations;
 fs::path g_modTranslations;
 fs::path g_saveDir;
 std::vector<fs::path> g_roots;
-std::vector<fs::path> g_signatureFiles;
 std::vector<fs::path> g_activeModPaths;
-std::string g_signature;
 std::string g_activeLanguage;
 size_t g_lastFiles = 0;
 size_t g_lastEntries = 0;
@@ -61,8 +61,6 @@ const char* g_languageChoicePtrs[64];
 int g_languageChoiceCount = 0;
 std::string g_lastInfoText;
 void* g_infoItem = nullptr;
-uint64_t g_lastCheckTick = 0;
-uint64_t g_lastMissingWriteTick = 0;
 
 std::mutex g_resolvedMutex;
 std::unordered_map<std::string, std::string> g_resolvedCache;
@@ -79,6 +77,82 @@ void LogF(const char* fmt, ...)
     va_end(args);
     g_api->Log("%s", buffer);
 }
+
+// Hook callbacks must never let a C++ exception cross into the game, but swallowing it silently would make a
+// broken translation setup look healthy. Report the failure site and exception type/message instead.
+// Event-driven, no timer throttling: the first failure per site is logged immediately, repeated ones are counted
+// and flushed on the next manual reload/export event. Fixed storage only: safe during an out-of-memory fault.
+struct ExceptionSite {
+    const char* site;
+    unsigned count;
+};
+constexpr size_t kMaxExceptionSites = 16;
+std::mutex g_exceptionMutex;
+ExceptionSite g_exceptionSites[kMaxExceptionSites];
+size_t g_exceptionSiteCount = 0;
+
+void ReportException(const char* site, const char* kind, const char* detail)
+{
+    bool first = true;
+    {
+        std::lock_guard<std::mutex> lock(g_exceptionMutex);
+        ExceptionSite* slot = nullptr;
+        for (size_t i = 0; i < g_exceptionSiteCount; ++i) {
+            if (std::strcmp(g_exceptionSites[i].site, site) == 0) {
+                slot = &g_exceptionSites[i];
+                break;
+            }
+        }
+        if (!slot && g_exceptionSiteCount < kMaxExceptionSites) {
+            slot = &g_exceptionSites[g_exceptionSiteCount++];
+            slot->site = site;
+            slot->count = 0;
+        }
+        if (slot) {
+            first = slot->count == 0;
+            ++slot->count;
+        }
+        // All slots full: log this occurrence rather than allocating.
+    }
+    if (!first) {
+        return;
+    }
+    if (detail && detail[0]) {
+        LogF("i18n: %s: %s: %s", site, kind, detail);
+    } else {
+        LogF("i18n: %s: %s", site, kind);
+    }
+}
+
+void LogExceptionSummary()
+{
+    const char* sites[kMaxExceptionSites] = {};
+    unsigned counts[kMaxExceptionSites] = {};
+    size_t n = 0;
+    {
+        std::lock_guard<std::mutex> lock(g_exceptionMutex);
+        for (size_t i = 0; i < g_exceptionSiteCount; ++i) {
+            if (g_exceptionSites[i].count > 1) {
+                sites[n] = g_exceptionSites[i].site;
+                counts[n] = g_exceptionSites[i].count - 1;
+                g_exceptionSites[i].count = 1;
+                ++n;
+            }
+        }
+    }
+    for (size_t i = 0; i < n; ++i) {
+        LogF("i18n: %s: %u additional failure(s) since last report", sites[i], counts[i]);
+    }
+}
+
+#define CATCH_AND_LOG_HOOK(site)                                                                                       \
+    catch (const std::bad_alloc&) {                                                                                    \
+        ReportException(site, "std::bad_alloc", "out of memory");                                                      \
+    } catch (const std::exception& e) {                                                                                \
+        ReportException(site, "std::exception", e.what());                                                             \
+    } catch (...) {                                                                                                    \
+        ReportException(site, "unknown C++ exception", nullptr);                                                       \
+    }
 
 // Identifies the caller of a hooked function from its return address, so a missing string can be attributed
 // to the exact DLL / mod that produced it.
@@ -137,6 +211,14 @@ std::string OwningMod(const std::wstring& modulePath, const std::string& moduleN
     return {};
 }
 
+// Only strings coming from an enabled mod's own DLL/XML are translatable source strings for our table.
+// DoorKickers2.exe:ChangeText carries dynamic game data (save timestamps, mod/campaign titles); dk2ml.dll:ChangeText
+// carries dynamic option values and key names. Observing those would drown missing_keys in non-translatable noise.
+bool IsObservableSource(const std::string& mod)
+{
+    return !mod.empty() && mod != "game" && mod != "dk2ml";
+}
+
 void ObserveHook(const DK2ML_Regs* regs, const char* text, const char* context = nullptr)
 {
     if (!text) {
@@ -151,6 +233,9 @@ void ObserveHook(const DK2ML_Regs* regs, const char* text, const char* context =
         origin = context ? (moduleName + ":" + context) : moduleName;
     } else if (context) {
         origin = context;
+    }
+    if (!IsObservableSource(mod)) {
+        return;
     }
     g_catalog.Observe(std::string(text), origin, mod);
 }
@@ -286,11 +371,17 @@ bool IsReadableCString(const char* p)
         return false;
     }
     MEMORY_BASIC_INFORMATION mbi = {};
-    if (!VirtualQuery(p, &mbi, sizeof(mbi)) || mbi.State != MEM_COMMIT ||
-        (mbi.Protect & (PAGE_READONLY | PAGE_READWRITE | PAGE_WRITECOPY | PAGE_EXECUTE_READ |
-                        PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY)) == 0) {
+    if (!VirtualQuery(p, &mbi, sizeof(mbi)) || mbi.State != MEM_COMMIT || (mbi.Protect & PAGE_GUARD) != 0) {
         return false;
     }
+    const DWORD baseProtect = mbi.Protect & 0xFF;
+    if (baseProtect != PAGE_READONLY && baseProtect != PAGE_READWRITE && baseProtect != PAGE_WRITECOPY &&
+        baseProtect != PAGE_EXECUTE_READ && baseProtect != PAGE_EXECUTE_READWRITE &&
+        baseProtect != PAGE_EXECUTE_WRITECOPY) {
+        return false;
+    }
+    // Scan only the first committed region (up to 4096 bytes). A string crossing into another region is treated as
+    // unreadable, which can only miss a translation and never over-read.
     const char* end = static_cast<const char*>(mbi.BaseAddress) + mbi.RegionSize;
     size_t limit = static_cast<size_t>(end - p);
     if (limit > 4096) {
@@ -357,11 +448,13 @@ int XmlSetContentsPre(DK2ML_Regs* regs, void*)
             if (CallerModule(regs, modulePath, moduleName)) {
                 std::string origin = moduleName + ":xml";
                 std::string mod = OwningMod(modulePath, moduleName);
-                for (const auto& missed : xmlMissing) {
-                    if (IsOurInfoText(missed.c_str())) {
-                        continue; // our own injected status placeholder
+                if (IsObservableSource(mod)) {
+                    for (const auto& missed : xmlMissing) {
+                        if (IsOurInfoText(missed.c_str())) {
+                            continue; // our own injected status placeholder
+                        }
+                        g_catalog.Observe(missed, origin, mod);
                     }
-                    g_catalog.Observe(missed, origin, mod);
                 }
             }
         }
@@ -400,14 +493,18 @@ int XmlSetContentsPre(DK2ML_Regs* regs, void*)
             DK2ML_SetArg(regs, 2, static_cast<uint64_t>(newLen));
         } else {
             // Shrink/equal: rewrite in place, keeping the game's original pointer and allocator.
+            // The Hook contract only guarantees `length` writable bytes, so do not write buffer[length] when equal;
+            // the original buffer's existing terminator remains in place.
             char* mutableBuffer = const_cast<char*>(buffer);
             std::memcpy(mutableBuffer, outData, newLen);
-            mutableBuffer[newLen] = '\0';
+            if (newLen < static_cast<size_t>(length)) {
+                mutableBuffer[newLen] = '\0';
+            }
             DK2ML_SetArg(regs, 2, static_cast<uint64_t>(newLen));
         }
-    } catch (...) {
-        // Fall back to the original buffer.
     }
+    // On failure the catch below logs the fault and DK2ML_CALL_ORIGINAL keeps the original buffer.
+    CATCH_AND_LOG_HOOK("XmlSetContentsPre")
     return DK2ML_CALL_ORIGINAL;
 }
 
@@ -415,7 +512,7 @@ int StaticTextChangeTextPre(DK2ML_Regs* regs, void*)
 {
     try {
         const char* text = dk2ml::Arg<const char*>(regs, 1);
-        if (!text) {
+        if (!IsReadableCString(text)) {
             return DK2ML_CALL_ORIGINAL;
         }
         const char* translated = nullptr;
@@ -424,8 +521,8 @@ int StaticTextChangeTextPre(DK2ML_Regs* regs, void*)
         } else if (!IsOurInfoText(text)) {
             ObserveHook(regs, text, "ChangeText");
         }
-    } catch (...) {
     }
+    CATCH_AND_LOG_HOOK("StaticTextChangeTextPre")
     return DK2ML_CALL_ORIGINAL;
 }
 
@@ -434,7 +531,7 @@ int ImGuiTextPre(DK2ML_Regs* regs, void* user)
     try {
         int argIndex = static_cast<int>(reinterpret_cast<intptr_t>(user));
         const char* text = dk2ml::Arg<const char*>(regs, argIndex);
-        if (!text) {
+        if (!IsReadableCString(text)) {
             return DK2ML_CALL_ORIGINAL;
         }
         const char* translated = nullptr;
@@ -443,8 +540,8 @@ int ImGuiTextPre(DK2ML_Regs* regs, void* user)
         } else {
             ObserveHook(regs, text, "ImGui");
         }
-    } catch (...) {
     }
+    CATCH_AND_LOG_HOOK("ImGuiTextPre")
     return DK2ML_CALL_ORIGINAL;
 }
 
@@ -517,8 +614,8 @@ int ImGuiVarargTextPre(DK2ML_Regs* regs, void* user)
             }
             ++argPos;
         }
-    } catch (...) {
     }
+    CATCH_AND_LOG_HOOK("ImGuiVarargTextPre")
     return DK2ML_CALL_ORIGINAL;
 }
 
@@ -544,17 +641,12 @@ int ImGuiRenderTextPre(DK2ML_Regs* regs, void* user)
                 DK2ML_SetArg(regs, argIndex + 1, 0);
             }
         }
-    } catch (...) {
     }
+    CATCH_AND_LOG_HOOK("ImGuiRenderTextPre")
     return DK2ML_CALL_ORIGINAL;
 }
 
-// --- loading and hot reload ---
-
-std::string CurrentSignature()
-{
-    return i18n::ComputeTranslationsSignature(g_roots, g_signatureFiles);
-}
+// --- loading and manual reload ---
 
 std::string BuildInfoText()
 {
@@ -566,11 +658,11 @@ std::string BuildInfoText()
     if (zh) {
         ss << "翻译框架：" << g_activeLanguage << "\xc2\xb7 " << g_lastFiles << " 个文件 / " << g_lastEntries
            << " 条词条" << (g_languageChoice == 0 ? " \xc2\xb7 跟随游戏语言" : " \xc2\xb7 手动指定") << missingText
-           << (g_lastIssues ? " \xc2\xb7 " + std::to_string(g_lastIssues) + " 处格式问题" : " \xc2\xb7 自动热重载");
+           << (g_lastIssues ? " \xc2\xb7 " + std::to_string(g_lastIssues) + " 处格式问题" : " \xc2\xb7 手动重载");
     } else {
         ss << "i18n: " << g_activeLanguage << " | " << g_lastFiles << " file(s) / " << g_lastEntries
            << " entries" << (g_languageChoice == 0 ? " | auto (game language)" : " | manual") << missingEn
-           << (g_lastIssues ? " | " + std::to_string(g_lastIssues) + " issue(s)" : " | hot reload on");
+           << (g_lastIssues ? " | " + std::to_string(g_lastIssues) + " issue(s)" : " | manual reload");
     }
     return ss.str();
 }
@@ -702,10 +794,12 @@ void ReloadTranslations(bool announce)
             LogF("translations: %s", issue.c_str());
             ++logged;
         }
-        g_signature = CurrentSignature();
-    } catch (...) {
-        LogF("translations: reload failed with an unexpected error");
+        UpdateLoaderInfo();
+        LogExceptionSummary();
     }
+    // A failed reload may leave the lookup table partially updated; never clear the translation pool here,
+    // because pointers already handed to the game must remain valid.
+    CATCH_AND_LOG_HOOK("ReloadTranslations")
 }
 
 void SetLanguageChoice(int index)
@@ -728,23 +822,15 @@ void SetLanguageChoice(int index)
 
 void OnFrame(const DK2ML_Event*, void*)
 {
-    try {
-        uint64_t now = GetTickCount64();
-        if (now - g_lastCheckTick >= 1500) {
-            g_lastCheckTick = now;
-            std::string signature = CurrentSignature();
-            if (signature != g_signature) {
-                ReloadTranslations(true);
-            }
-            UpdateLoaderInfo();
-        }
-        if (g_catalog.MissingDirty() && !g_configTranslations.empty() &&
-            now - g_lastMissingWriteTick >= 1500) {
-            g_lastMissingWriteTick = now;
-            g_catalog.ExportMissing(g_configTranslations, g_table);
-        }
-    } catch (...) {
+    // Event-driven only: refresh the status line when a new untranslated string was observed.
+    // No periodic timers; translation reload and missing-key export run on user button events.
+    if (!g_catalog.MissingDirty()) {
+        return;
     }
+    try {
+        UpdateLoaderInfo();
+    }
+    CATCH_AND_LOG_HOOK("OnFrame:status")
 }
 
 void OnReloadClicked(const DK2ML_Option*, void*)
@@ -779,9 +865,8 @@ void OnExportAllClicked(const DK2ML_Option*, void*)
         LogF("export: %zu mod(s), %zu file(s), %zu string(s), %zu untranslated, %zu missing -> %s", report.mods,
              report.files, report.entries, report.untranslated, report.missing, report.outDir.c_str());
         ShellExecuteW(nullptr, L"open", outDir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-    } catch (...) {
-        LogF("export: failed with an unexpected error");
     }
+    CATCH_AND_LOG_HOOK("OnExportAllClicked")
 }
 
 void OnExportMissingClicked(const DK2ML_Option*, void*)
@@ -790,12 +875,13 @@ void OnExportMissingClicked(const DK2ML_Option*, void*)
         return;
     }
     try {
-        i18n::CatalogReport report = g_catalog.ExportMissing(g_configTranslations, g_table);
+        i18n::CatalogReport report = g_catalog.ExportMissing(g_configTranslations, g_table,
+                                                             g_saveDir / "options.xml", g_api->GetGameDir());
         LogF("missing keys: %zu untranslated string(s) -> %s", report.missing, report.outDir.c_str());
+        LogExceptionSummary();
         ShellExecuteW(nullptr, L"open", g_configTranslations.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-    } catch (...) {
-        LogF("missing keys: export failed with an unexpected error");
     }
+    CATCH_AND_LOG_HOOK("OnExportMissingClicked")
 }
 
 void AddOptions()
@@ -821,7 +907,7 @@ void AddOptions()
     reload.structSize = sizeof(DK2ML_Option);
     reload.type = DK2ML_OPTION_BUTTON;
     reload.label = "Reload translations";
-    reload.tooltip = "Reloads translation files from disk without restarting the game";
+    reload.tooltip = "Click after editing .txt files to reload translations from disk without restarting";
     reload.onChange = OnReloadClicked;
     g_api->AddOption(&reload);
 
@@ -845,7 +931,7 @@ void AddOptions()
     exportMissing.structSize = sizeof(DK2ML_Option);
     exportMissing.type = DK2ML_OPTION_BUTTON;
     exportMissing.label = "Export missing keys";
-    exportMissing.tooltip = "Write observed untranslated strings with their source mod to missing_keys.txt / .tsv";
+    exportMissing.tooltip = "Scan enabled mods + runtime UI hits; write untranslated strings by mod to missing_keys.txt / .tsv and missing_by_mod\\";
     exportMissing.onChange = OnExportMissingClicked;
     g_api->AddOption(&exportMissing);
 }
@@ -902,41 +988,49 @@ void SetupPaths(const DK2ML_PluginInfo* info)
 
     if (!g_modTranslations.empty()) {
         g_roots.push_back(g_modTranslations);
-        g_signatureFiles.push_back(g_modTranslations / L"language.ini");
     }
     if (!g_configTranslations.empty()) {
         g_roots.push_back(g_configTranslations);
-        g_signatureFiles.push_back(g_configTranslations / L"language.ini");
     }
     if (!g_saveDir.empty()) {
-        g_signatureFiles.push_back(g_saveDir / L"options.xml");
         const wchar_t* gameDir = g_api->GetGameDir();
         g_activeModPaths =
             i18n::ParseActiveModPaths(g_saveDir / "options.xml", gameDir ? fs::path(gameDir) : fs::path());
     }
 }
 
+#undef CATCH_AND_LOG_HOOK
+
 } // namespace
 
 DK2ML_EXPORT int DK2ML_PluginInit(const DK2ML_API* api, const DK2ML_PluginInfo* info)
 {
     g_api = api;
-    SetupPaths(info);
+    try {
+        SetupPaths(info);
 
-    dk2ml::ResolveAll(api);
-    ReloadTranslations(false);
-    DiscoverLanguageChoices();
+        dk2ml::ResolveAll(api);
+        ReloadTranslations(false);
+        DiscoverLanguageChoices();
 
-    int installed = InstallHooks();
-    if (installed == 0) {
-        LogF("no translation hook could be installed; disabling plugin");
-        return 3;
+        int installed = InstallHooks();
+        if (installed == 0) {
+            LogF("no translation hook could be installed; disabling plugin");
+            return 3;
+        }
+        if (!dk2ml::On(api, DK2ML_EVENT_FRAME, OnFrame)) {
+            return 2;
+        }
+
+        AddOptions();
+        LogF("ready: %d hook(s), language=%s, %zu entries", installed, g_activeLanguage.c_str(), g_table.Size());
+        return 0;
+    } catch (const std::bad_alloc&) {
+        ReportException("DK2ML_PluginInit", "std::bad_alloc", "out of memory");
+    } catch (const std::exception& e) {
+        ReportException("DK2ML_PluginInit", "std::exception", e.what());
+    } catch (...) {
+        ReportException("DK2ML_PluginInit", "unknown C++ exception", nullptr);
     }
-    if (!dk2ml::On(api, DK2ML_EVENT_FRAME, OnFrame)) {
-        return 2;
-    }
-
-    AddOptions();
-    LogF("ready: %d hook(s), language=%s, %zu entries", installed, g_activeLanguage.c_str(), g_table.Size());
-    return 0;
+    return 1;
 }

@@ -51,3 +51,21 @@
 "Log every hit, death and ragdoll to dk2ml.log (for bug reports). Errors are always logged"=将每次命中、死亡与布娃娃记录到 dk2ml.log（便于报错）；错误始终记录
 "Reset to defaults"=恢复默认
 "settings reset to defaults"=设置已恢复默认
+"FAILED"=失败
+"GTA IV style: hits push living humans back a step; fast fire stacks and walks them backwards. Their real position and aim don't change"=GTA IV 风格：命中会让活人后退一步；连续快速射击会叠加并使其一步步后退。其真实位置与瞄准不受影响
+"Grip before a body starts sliding. Lower = bodies slide more"=尸体开始滑动前的抓地力。数值越低 = 滑动越远
+"How fast body motion dies down. Higher = bodies settle sooner"=身体动作衰减速度。数值越高 = 越快静止
+"How stiffly the arms hold while dying. 0 = limp, 1 = default"=死亡过程中手臂的僵硬程度。0 = 瘫软，1 = 默认
+"How stiffly the legs hold while dying. 0 = limp, 1 = default"=死亡过程中腿部的僵硬程度。0 = 瘫软，1 = 默认
+"How stiffly the neck holds while dying. 0 = limp, 1 = default"=死亡过程中颈部的僵硬程度。0 = 瘫软，1 = 默认
+"How stiffly the spine holds while dying. 0 = limp, 1 = default"=死亡过程中脊柱的僵硬程度。0 = 瘫软，1 = 默认
+"How still a body must be to stop simulating. Higher = rests sooner"=停止模拟前身体需保持多安静。数值越高 = 越快静止
+"MISSING"=缺失
+"More at once costs CPU; the oldest freeze in place"=同时模拟更多会占用 CPU；最早的尸体将冻结在原地
+"OFF (names missing): rays also hit living humans"=关闭（名称缺失）：射线也会命中活人
+"Pulls hips, spine and neck back toward human ranges. 0 = off; 200 = default (tested)"=将骨盆、脊柱与颈部拉回接近人体的活动范围。0 = 关闭；200 = 默认（已测试）
+"Remaining critical kills use torso and leg weights. Set to 100% for the original behavior."=其余致命击杀使用躯干与腿部权重。设为 100% 恢复原版行为。
+"Seconds after death when the remaining tone is gone. 3 = default"=死亡后残余肌张力消失所需秒数。3 = 默认
+"Sets every setting above back to its default and saves. Reopen this screen to see the new values"=将上述所有设置恢复默认并保存。重新打开本界面可查看新数值
+"Share of head-shot deaths where the arms go rigid for 1-3 s (one out, one bent) and then relax over 2 s. Seen after head impacts; artistic licence for gunshots. 0 = off; 0.15 = default"=爆头致死时手臂僵直 1-3 秒（一只伸直、一只弯曲）随后在 2 秒内放松的比例。见于头部受击；枪击为艺术加工。0 = 关闭；0.15 = 默认
+"Share of muscle tone kept after the death reaction, fading out over the time below. More = limbs resist more, less floppy. 0 = off (v1.0 feel); 0.05 = default"=死亡反应后保留的肌张力比例，并在下方设定时间内衰减。越高 = 肢体越有力、越不松垮。0 = 关闭（v1.0 手感）；0.05 = 默认

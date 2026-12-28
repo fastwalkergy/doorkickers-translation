@@ -5,6 +5,7 @@
 它读取外部 UTF-8 文本文件，在运行时替换 dk2ml Modloader 设置页、游戏 GUI XML 以及各插件 ImGui 窗口中硬编码的英文。**译者与玩家无需重新编译任何 DLL**，只需编辑 `.txt` 即可即时生效；同时提供一键导出当前全部已启用模组文本的功能，供不同语言译者协作。
 
 [English README](README.md)
+[已翻译模组列表](translationList.md)
 
 ---
 
@@ -14,7 +15,7 @@
 dk2ml/            dk2ml API v3 头文件（dk2ml.h、dk2ml.hpp），编译插件必需
 LICENSE        非商业性开源署名协议（中英双语对照）
 src/
-  Plugin.cpp      dk2ml 插件入口、Hook 注册、设置项、语言检测与热重载
+  Plugin.cpp      dk2ml 插件入口、Hook 注册、设置项、语言检测与手动重载
   translator/
     TranslationTable.h/.cpp    翻译文件解析、校验、查找与内存池
     XmlRewriter.h/.cpp         GUI XML 文本属性替换 + 未命中回调
@@ -55,7 +56,7 @@ mod/
 2. 游戏当前语言：读取 `%LOCALAPPDATA%\KillHouseGames\DoorKickers2\options.xml` 中启用的 `mods/localization_*` 语言包（如 `localization_chinese_simplified` → `zh`）
 3. 回退 `en`（不翻译，保留原文）
 
-也可在 Modloader 设置页的 **Translation** 下拉框直接切换（写入 `language.ini` 并立即热重载）。
+也可在 Modloader 设置页的 **Translation** 下拉框直接切换（写入 `language.ini` 并立即重新加载）。
 
 ### 1.3 翻译文件放哪里
 
@@ -66,7 +67,7 @@ mod/
 
 普通 Steam 版中玩家覆盖目录为 `%LOCALAPPDATA%\KillHouseGames\DoorKickers2\dk2ml\dk2_i18n\translations\<语言>\`。沙盒版（`DoorKickers2_sandbox.exe`）会把 `%LOCALAPPDATA%` 重定向到包目录，因此实际路径是 `%LOCALAPPDATA%\Packages\killhousegames.doorkickers2.sandbox\AC\KillHouseGames\DoorKickers2\dk2ml\dk2_i18n\translations\<语言>\`。以设置页的 **Open translations folder** 按钮打开的路径为准。
 
-修改 `.txt` 后约 1.5 秒内自动热重载，也可点击设置页的 **Reload translations** 立即重载；无需重启游戏。热重载会清空已收集的未译列表，首页状态行的未译条数随即按新译文重新统计。
+修改 `.txt` 后**不会自动重载**：请在 Modloader 设置页点击 **Reload translations** 手动重载，无需重启游戏。重载会清空已收集的未译列表，首页状态行的未译条数随即按新译文重新统计。
 
 ### 1.4 翻译文件格式
 
@@ -101,9 +102,16 @@ UTF-8（可带或不带 BOM）；`#` 开头为注释，空行忽略。支持两�
 | `by_mod\<模组ID>.txt` | 按模组拆分的同一模板，方便多人分工 |
 | `README.txt` | 导出说明 |
 
-运行时未命中的界面字符串（XML 与 ImGui）会按来源分组写入 `translations\missing_keys.txt` 与 `missing_keys.tsv`（含来源模块与命中次数）。只有出现新的未命中字符串（或热重载）时才重写这两个文件，重复命中只累加次数；也可点 **Export missing keys** 立即刷新次数。`missing_keys.txt` 本身可直接改名为译文文件使用；生成的导出文件不会触发热重载循环。
+点击 **Export missing keys** 会扫描全部已启用模组（无需在游戏里逐个打开界面）并合并运行时命中，输出：
 
-内置噪音过滤会把纯读数（`1.0 cm` 这类数字+单位）、按键名（`Page Down`、`Key 0x00`）、十六进制串、`<...>` 占位符、模组清单信息行等挡在 `missing_keys` 之外。如需屏蔽更多，在玩家覆盖目录下创建 `translations\ignore.txt`：每行一个子串，`#` 开头为注释，凡包含任一子串的观测字符串都会被跳过；`ignore.txt` 本身不会当作翻译包加载。
+| 文件 | 用途 |
+| --- | --- |
+| `missing_keys.txt` | 所有未译 UI 原文，按模组分组，`"source"=` 格式可直接作为译文模板 |
+| `missing_keys.tsv` | UTF-8 BOM，含模组、来源文件、上下文与命中次数 |
+| `missing_by_mod\<模组ID>.txt` | 按模组拆分的 `"source"=` 模板，方便单独汉化某个模组 |
+| `missing_localization.txt` | 已启用模组中只有英文 `@key`、尚无中文值的本地化词条（供 `_CN` 类本地化模组使用） |
+
+运行时只采集来自已启用模组自身 DLL/XML 的未命中文本；游戏主程序动态文本（存档时间戳、模组/战役名称）、dk2ml 的按键名与动态选项值、已本地化的中文文本、数字读数与 CRT/API 符号均被过滤。运行时出现新未译文本时仅刷新状态行，漏词导出由 **Export missing keys** 按钮按需触发；设计上减少此类定时器或轮询操作，多采用事件方式（按钮点击、观测事件、状态变更）；生成的导出文件不会被当作译文文件加载。如需屏蔽更多，在玩家覆盖目录下创建 `translations\ignore.txt`：每行一个子串，`#` 开头为注释，凡包含任一子串的观测字符串都会被跳过；`ignore.txt` 本身不会当作翻译包加载。
 
 ### 1.6 模组作者如何配合
 
@@ -189,7 +197,7 @@ DK2ML_EXPORT int DK2ML_PluginInit(const DK2ML_API* api, const DK2ML_PluginInfo* 
 
 | 模块 | 职责 |
 | --- | --- |
-| `src/Plugin.cpp` | `DK2ML_PluginInit` 入口；`SetupPaths` 计算模组/玩家目录；`InstallHooks` 注册 XML、ImGui、`StaticText::ChangeText` 等 Hook；`ObserveHook` 从返回地址归因调用 DLL 与所属模组；`AddOptions` 注册语言选择、重载、导出按钮；`OnFrame` 定时检查文件签名并热重载 |
+| `src/Plugin.cpp` | `DK2ML_PluginInit` 入口；`SetupPaths` 计算模组/玩家目录；`InstallHooks` 注册 XML、ImGui、`StaticText::ChangeText` 等 Hook；`ObserveHook` 从返回地址归因调用 DLL 与所属模组；`AddOptions` 注册语言选择、重载、导出按钮；`OnFrame` 仅在观测到新未译文本时刷新状态行（事件驱动、无定时轮询）；重载与导出由按钮事件触发 |
 | `TranslationTable` | 解析 `"源"=译` 与 `@key=英` 文件，校验占位符/`##` 后缀，按加载顺序覆盖，译文保存在进程级内存池以保证指针稳定 |
 | `XmlRewriter` | 只扫描 UTF-8 XML 的 `text`/`tooltip` 属性，替换命中文本，并通过未命中回调把原文交给 `TranslationCatalog`；仅原地模式（游戏自有缓冲区）下跳过比原文长的译文并计数上报 |
 | `TranslationCatalog` | 解析 `options.xml` 的 `pathN` 得到全部启用模组，扫描 `localization/*.txt`、GUI XML（与替换逻辑一致，只收 `text`/`tooltip`）与 `native/*.dll` `.rdata` 字符串，合并运行时观测，过滤符号/路径/CRT/字体测试样本及运行时读数噪音，导出 `catalog.tsv`、`template.txt`、`by_mod/*.txt` 与 `missing_keys.*` |
@@ -203,7 +211,7 @@ DK2ML_EXPORT int DK2ML_PluginInit(const DK2ML_API* api, const DK2ML_PluginInfo* 
 ### 3.4 必须注意的坑
 
 - **堆所有权**：游戏自身 XML 缓冲区由游戏的 CRT 堆释放；只有 `dk2ml.dll` 分配的缓冲区（VirtualAlloc、永不释放）才能替换为更大的新指针。其余情况只能原地覆写且长度不能超过原缓冲区，否则会崩溃。
-- **译文指针生命周期**：游戏可能长期持有字符串指针，因此译文必须存放在不会被释放的内存池中；热重载只重建查找表，不释放旧译文。
+- **译文指针生命周期**：游戏可能长期持有字符串指针，因此译文必须存放在不会被释放的内存池中；手动重载只重建查找表，不释放旧译文。
 - **不要假设存在游戏对象**：`DK2ML_PluginInit` 阶段游戏对象尚未创建，绑定与 Hook 要在回调触发后才使用。
 - **日志排查**：插件运行信息、缺失符号、非法词条均写入 `%LOCALAPPDATA%\KillHouseGames\DoorKickers2\dk2ml\dk2ml.log`。
 

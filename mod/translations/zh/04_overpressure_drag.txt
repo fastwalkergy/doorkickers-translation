@@ -18,3 +18,11 @@
 "A nearby bad guy who sees no operator comes and drags a downed one away, then gets them back up with 10 health (OVERPRESSURE Medical treats them instead when ticked)"=附近未发现队员的敌人会过来拖走倒地同伴，并以 10 点生命扶起（若勾选 OVERPRESSURE Medical 则由其治疗）
 "Debug"=调试
 "They go down as if hit, alive, to be dragged or revived."=使其像中弹一样倒地但保持存活，以便被拖拽或救起。
+"Detonate not hooked: a medbag must land where a dragged body was grabbed"=未挂接引爆：医疗包必须落在拖拽尸体被抓起的原位
+"Drag: grab this downed operator on reaching them"=拖拽：到达后抓起这名倒地队员
+"Drop: let go of the body here"=放下：在此处放开尸体
+"Euphoria Ragdolls is loaded: Drag on"=已加载 Euphoria 布娃娃：拖拽功能开启
+"Euphoria Ragdolls isn't loaded (subscribe to it on the Workshop and tick it in the Mods menu): OVERPRESSURE Drag stays off (%d of %d hooks switched off)"=未加载 Euphoria 布娃娃（请在创意工坊订阅并在模组菜单勾选）：OVERPRESSURE 拖拽保持关闭（已关闭 %d / %d 个 Hook）
+"Finger"=手指
+"OVERPRESSURE Medkit"=OVERPRESSURE 医疗包
+"Twist"=扭转

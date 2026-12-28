@@ -162,6 +162,129 @@ bool IsFontCoverageSample(const std::string& s)
     return extB >= 3;
 }
 
+// Scripts that never occur in English source UI strings: CJK, Hangul, Kana, Cyrillic, Arabic, etc.
+// Latin-1 characters such as °, ·, é and typographic punctuation are allowed.
+bool ContainsNonLatinScript(const std::string& s)
+{
+    size_t i = 0;
+    while (i < s.size()) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (c < 0x80) {
+            ++i;
+            continue;
+        }
+        uint32_t cp = 0;
+        size_t len = 0;
+        if (c >= 0xC2 && c <= 0xDF) {
+            len = 2;
+            cp = c & 0x1F;
+        } else if (c >= 0xE0 && c <= 0xEF) {
+            len = 3;
+            cp = c & 0x0F;
+        } else if (c >= 0xF0 && c <= 0xF4) {
+            len = 4;
+            cp = c & 0x07;
+        } else {
+            return true;
+        }
+        if (i + len > s.size()) {
+            return true;
+        }
+        for (size_t k = 1; k < len; ++k) {
+            unsigned char next = static_cast<unsigned char>(s[i + k]);
+            if ((next & 0xC0) != 0x80) {
+                return true;
+            }
+            cp = (cp << 6) | (next & 0x3F);
+        }
+        if ((cp >= 0x0400 && cp <= 0x052F) || // Cyrillic
+            (cp >= 0x0600 && cp <= 0x06FF) || // Arabic
+            (cp >= 0x2E80 && cp <= 0x9FFF) || // CJK radicals and unified ideographs
+            (cp >= 0xAC00 && cp <= 0xD7AF) || // Hangul
+            (cp >= 0xF900 && cp <= 0xFAFF) || // CJK compatibility ideographs
+            (cp >= 0x20000)) {                // CJK Extension B and beyond
+            return true;
+        }
+        i += len;
+    }
+    return false;
+}
+
+// Save timestamps ("2025 10月 20 @ 22:25"), ISO dates and clock readouts ("HH:mm:ss").
+bool LooksLikeDateTime(const std::string& s)
+{
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (!std::isdigit(static_cast<unsigned char>(s[i]))) {
+            continue;
+        }
+        size_t j = i;
+        while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j]))) {
+            ++j;
+        }
+        size_t digits = j - i;
+        if (digits == 4 && j < s.size() && (s[j] == '-' || s[j] == '/' || s[j] == '.')) {
+            return true; // 2026-12-28
+        }
+        if (digits == 4 && j + 5 < s.size() && IsSpace(s[j]) &&
+            std::isdigit(static_cast<unsigned char>(s[j + 1]))) {
+            size_t k = j + 1;
+            while (k < s.size() && std::isdigit(static_cast<unsigned char>(s[k]))) {
+                ++k;
+            }
+            if (k + 3 < s.size() && static_cast<unsigned char>(s[k]) == 0xE6 &&
+                static_cast<unsigned char>(s[k + 1]) == 0x9C && static_cast<unsigned char>(s[k + 2]) == 0x88) {
+                return true; // 2025 10月...
+            }
+        }
+        if ((digits == 2 || digits == 1) && j < s.size() && s[j] == ':' && j + 2 < s.size() &&
+            std::isdigit(static_cast<unsigned char>(s[j + 1])) &&
+            std::isdigit(static_cast<unsigned char>(s[j + 2]))) {
+            return true; // 22:25 / 22:25:10
+        }
+        i = j - 1;
+    }
+    return false;
+}
+
+// dk2ml key-binding display names and dynamic option values are never translatable source strings.
+bool LooksLikeKeyOrOptionValue(const std::string& s)
+{
+    static const char* kExact[] = {"None", "auto", "realistic", "Realistic", "zh", "en", "Ctrl", "Shift", "Alt",
+                                   "Up", "Down", "Left", "Right", "Caps Lock", "Page Up", "Page Down", "Tab",
+                                   "Enter", "Escape", "Space", "Num *", "Num +", "Num -", "Num /"};
+    for (const char* exact : kExact) {
+        if (s == exact) {
+            return true;
+        }
+    }
+    if (s.rfind("Key 0x", 0) == 0 || s.rfind("Num ", 0) == 0) {
+        return true;
+    }
+    if (s.find(" (also ") != std::string::npos || s.find(" (with ") != std::string::npos) {
+        return true; // "C (also QOL Tweaks)", "2 (with names)"
+    }
+    size_t i = 0;
+    if (i < s.size() && (s[i] == '+' || s[i] == '-')) {
+        ++i;
+    }
+    size_t digits = 0;
+    while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) {
+        ++i;
+        ++digits;
+    }
+    if (i < s.size() && s[i] == '.') {
+        ++i;
+        while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) {
+            ++i;
+            ++digits;
+        }
+    }
+    if (digits > 0 && i + 1 < s.size() && s[i] == 'x' && IsSpace(s[i + 1])) {
+        return true; // "2.0x stock", "0.020x stock"
+    }
+    return false;
+}
+
 bool LooksLikeSymbolOrPath(const std::string& s)
 {
     if (s.find("@@") != std::string::npos || s.find("::") != std::string::npos ||
@@ -342,7 +465,7 @@ void CollectDllStrings(const std::string& data, const std::string& origin, const
         if (i > start) {
             std::string candidate(reinterpret_cast<const char*>(bytes + start), i - start);
             if (candidate.size() >= 4 && candidate.size() <= 512 && seen.insert(candidate).second &&
-                IsTranslatableText(candidate)) {
+                IsLikelyUiText(candidate)) {
                 CatalogEntry entry;
                 entry.text = std::move(candidate);
                 entry.mod = mod;
@@ -381,11 +504,16 @@ std::string TsvLine(const std::vector<std::string>& cells)
     return line;
 }
 
+std::string WriteTemplateFileHeader()
+{
+    return "# Exported by DK2 Translation Framework.\n"
+           "# Copy this file into translations/<your language>/ and fill in the values.\n"
+           "# Keep %s/%d placeholders and any ##id suffix; delete lines you don't need.\n";
+}
+
 bool WriteTemplateFile(const std::filesystem::path& path, const std::vector<const CatalogEntry*>& entries)
 {
-    std::string content = "# Exported by DK2 Translation Framework.\n"
-                          "# Copy this file into translations/<your language>/ and fill in the values.\n"
-                          "# Keep %s/%d placeholders and any ##id suffix; delete lines you don't need.\n";
+    std::string content = WriteTemplateFileHeader();
     for (const CatalogEntry* entry : entries) {
         content += QuoteCatalogKey(entry->text);
         content += "=\n";
@@ -401,6 +529,9 @@ bool IsObservationNoise(const std::string& text)
     std::string trimmed = Trim(text);
     if (trimmed.empty()) {
         return true;
+    }
+    if (ContainsNonLatinScript(trimmed) || LooksLikeDateTime(trimmed) || LooksLikeKeyOrOptionValue(trimmed)) {
+        return true; // already-localized text, save timestamps, key names and dynamic option values
     }
     if (trimmed.size() >= 2 && trimmed.front() == '<' && trimmed.back() == '>') {
         return true; // "<Tips Go Here>", "< No tips loaded >"
@@ -452,6 +583,26 @@ bool IsObservationNoise(const std::string& text)
                         return true;
                     }
                 }
+            }
+        }
+    }
+    // "5 of 7" style progress readouts.
+    {
+        size_t first = 0;
+        while (first < trimmed.size() && std::isdigit(static_cast<unsigned char>(trimmed[first]))) {
+            ++first;
+        }
+        if (first > 0 && first + 5 < trimmed.size() && trimmed.compare(first, 5, " of ") == 0) {
+            size_t second = first + 5;
+            bool allDigits = second < trimmed.size();
+            for (size_t i = second; i < trimmed.size(); ++i) {
+                if (!std::isdigit(static_cast<unsigned char>(trimmed[i]))) {
+                    allDigits = false;
+                    break;
+                }
+            }
+            if (allDigits) {
+                return true;
             }
         }
     }
@@ -526,6 +677,102 @@ bool IsTranslatableText(const std::string& text)
         std::all_of(trimmed.begin(), trimmed.end(),
                     [](unsigned char c) { return std::isupper(c) || std::isdigit(c) || c == '_'; })) {
         return false;
+    }
+    return true;
+}
+
+bool IsLikelyUiText(const std::string& text)
+{
+    if (!IsTranslatableText(text) || ContainsNonLatinScript(text) || LooksLikeDateTime(text) ||
+        LooksLikeKeyOrOptionValue(text) || IsObservationNoise(text)) {
+        return false;
+    }
+    if (text.size() < 3 || text.size() > 240 || text != Trim(text)) {
+        return false;
+    }
+    // Real UI labels/tooltips start capitalized; CRT/POSIX/STL diagnostics and log strings are lowercase.
+    if (!std::isupper(static_cast<unsigned char>(text[0]))) {
+        return false;
+    }
+    if (text.find('_') != std::string::npos || text.find('\\') != std::string::npos ||
+        text.find('/') != std::string::npos || text.find("->") != std::string::npos ||
+        text.find("0x") != std::string::npos || text.find("%zu") != std::string::npos ||
+        text.find("%ls") != std::string::npos || text.find("%u") != std::string::npos ||
+        text.find("%+.") != std::string::npos || text.find("Bip001") != std::string::npos) {
+        return false;
+    }
+    static const char* kDiagnosticFragments[] = {"mismatch", "unavailable", "patched ", "requires DK2",
+                                                 "guard:", "CRC", "unexpected error", "could not", "failed to",
+                                                 "WARNING", "DEBUG", "GL:", "NOT ", "%lu", "%s%s%s",
+                                                 "LOCALAPPDATA", "Segoe UI", "OPFX"};
+    for (const char* fragment : kDiagnosticFragments) {
+        if (text.find(fragment) != std::string::npos) {
+            return false;
+        }
+    }
+
+    std::vector<std::string> words;
+    {
+        size_t start = 0;
+        while (start < text.size()) {
+            while (start < text.size() && IsSpace(text[start])) {
+                ++start;
+            }
+            size_t end = start;
+            while (end < text.size() && !IsSpace(text[end])) {
+                ++end;
+            }
+            if (end > start) {
+                words.push_back(text.substr(start, end - start));
+            }
+            start = end;
+        }
+    }
+    if (words.empty()) {
+        return false;
+    }
+    if (words.size() == 1) {
+        const std::string& w = words[0];
+        if (w.size() > 24) {
+            return false;
+        }
+        bool hasLower = false;
+        bool hasUpper = false;
+        for (size_t i = 1; i < w.size(); ++i) {
+            if (std::islower(static_cast<unsigned char>(w[i]))) {
+                hasLower = true;
+            } else if (std::isupper(static_cast<unsigned char>(w[i]))) {
+                hasUpper = true;
+            }
+        }
+        if (hasLower && hasUpper) {
+            return false; // CamelCase symbol like CreateFileW or ImGuiContext
+        }
+        for (char c : w) {
+            unsigned char u = static_cast<unsigned char>(c);
+            if (!std::isalpha(u) && c != '\'' && c != '-' && c != '!' && c != '?' && c != '.' && c != ':') {
+                return false;
+            }
+        }
+        return true;
+    }
+    // Multi-word strings are usually real labels/tooltips; reject identifier-like words inside them.
+    for (const std::string& w : words) {
+        if (w.size() > 24 || w.find('_') != std::string::npos) {
+            return false;
+        }
+        bool hasLower = false;
+        bool hasUpper = false;
+        for (size_t i = 1; i < w.size(); ++i) {
+            if (std::islower(static_cast<unsigned char>(w[i]))) {
+                hasLower = true;
+            } else if (std::isupper(static_cast<unsigned char>(w[i]))) {
+                hasUpper = true;
+            }
+        }
+        if (hasLower && hasUpper && w != "ImGui") {
+            return false;
+        }
     }
     return true;
 }
@@ -643,12 +890,12 @@ std::vector<std::filesystem::path> ParseActiveModPaths(const std::filesystem::pa
 bool IsGeneratedOutput(const std::filesystem::path& path)
 {
     std::string name = path.filename().string();
-    if (name == "missing_keys.txt" || name == "missing_keys.tsv" || name == "template.txt" ||
-        name == "catalog.tsv" || name == "README.txt") {
+    if (name == "missing_keys.txt" || name == "missing_keys.tsv" || name == "missing_localization.txt" ||
+        name == "template.txt" || name == "catalog.tsv" || name == "README.txt") {
         return true;
     }
     for (const auto& part : path) {
-        if (part == L"_export" || part == L"by_mod") {
+        if (part == L"_export" || part == L"by_mod" || part == L"missing_by_mod") {
             return true;
         }
     }
@@ -657,7 +904,7 @@ bool IsGeneratedOutput(const std::filesystem::path& path)
 
 void TranslationCatalog::Observe(const std::string& text, const std::string& origin, const std::string& mod, int hits)
 {
-    if (!IsTranslatableText(text) || IsObservationNoise(text)) {
+    if (!IsLikelyUiText(text)) {
         return;
     }
     std::lock_guard<std::mutex> lock(mutex_);
@@ -726,6 +973,9 @@ std::vector<CatalogEntry> TranslationCatalog::BuildCatalog(const std::filesystem
             continue;
         }
         std::string mod = modDir.filename().string();
+        if (mod == "dk2_i18n") {
+            continue; // our own plugin's diagnostic strings are not mod UI text
+        }
         std::string modName = ReadModName(modDir);
 
         auto add = [&](CatalogEntry entry) {
@@ -848,6 +1098,7 @@ std::vector<CatalogEntry> TranslationCatalog::BuildCatalog(const std::filesystem
             entry.text = kv.first;
             entry.origin = kv.second.origin;
             entry.mod = kv.second.mod;
+            entry.context = "runtime";
             entry.hits = kv.second.hits;
             if (const char* translated = table.Lookup(entry.text)) {
                 entry.translated = true;
@@ -906,26 +1157,119 @@ CatalogReport TranslationCatalog::ExportAll(const std::filesystem::path& options
         "# Keep %s/%d placeholders and any ##id suffix; a blank value means no translation.\n";
     WriteFileBytes(outDir / "README.txt", readme, false);
 
-    // Refresh missing_keys with runtime observations at the same time.
-    CatalogReport missing = ExportMissing(outDir.parent_path(), table);
+    // Refresh missing_keys with the full enabled-mod scan at the same time.
+    CatalogReport missing = ExportMissing(outDir.parent_path(), table, optionsXml, gameDir);
     report.missing = missing.missing;
     return report;
 }
 
-CatalogReport TranslationCatalog::ExportMissing(const std::filesystem::path& outDir, const TranslationTable& table)
+// Collects @key localization sources that have no localized value in any enabled mod.
+// These belong to the game's localization channel (@key=中文), not the framework's string table.
+std::vector<CatalogEntry> CollectMissingLocalizationKeys(const std::filesystem::path& optionsXml,
+                                                         const std::filesystem::path& gameDir)
+{
+    struct LocKey {
+        std::string english;
+        std::string mod;
+        std::string modName;
+        std::string origin;
+        bool hasTranslation = false;
+    };
+    std::map<std::string, LocKey> keys;
+    for (const auto& modDir : ParseActiveModPaths(optionsXml, gameDir)) {
+        std::error_code ec;
+        if (!std::filesystem::is_directory(modDir, ec)) {
+            continue;
+        }
+        std::string mod = modDir.filename().string();
+        std::string modName = ReadModName(modDir);
+        std::filesystem::path locDir = modDir / "localization";
+        for (std::filesystem::recursive_directory_iterator it(locDir, std::filesystem::directory_options::skip_permission_denied, ec),
+             end; !ec && it != end; it.increment(ec)) {
+            std::error_code fileEc;
+            if (!it->is_regular_file(fileEc) || it->path().extension() != ".txt") {
+                continue;
+            }
+            std::string content;
+            if (!ReadFileBytes(it->path(), content)) {
+                continue;
+            }
+            std::vector<std::pair<std::string, std::string>> parsed;
+            std::vector<ParseIssue> issues;
+            ParseTranslationText(content, parsed, issues);
+            std::string origin = mod + "/" + std::filesystem::relative(it->path(), modDir, fileEc).generic_string();
+            for (const auto& kv : parsed) {
+                if (kv.first.empty() || kv.first[0] != '@' || Trim(kv.second).empty()) {
+                    continue;
+                }
+                LocKey& slot = keys[kv.first];
+                if (slot.mod.empty()) {
+                    slot.mod = mod;
+                    slot.modName = modName;
+                    slot.origin = origin;
+                }
+                if (ContainsNonLatinScript(kv.second)) {
+                    slot.hasTranslation = true;
+                } else if (slot.english.empty() || kv.second.size() > slot.english.size()) {
+                    slot.english = kv.second;
+                }
+            }
+        }
+    }
+    std::vector<CatalogEntry> out;
+    for (const auto& kv : keys) {
+        const LocKey& slot = kv.second;
+        if (slot.hasTranslation || slot.english.empty() || !IsTranslatableText(slot.english)) {
+            continue;
+        }
+        CatalogEntry entry;
+        entry.text = slot.english;
+        entry.mod = slot.mod;
+        entry.modName = slot.modName;
+        entry.origin = slot.origin;
+        entry.context = kv.first;
+        out.push_back(std::move(entry));
+    }
+    std::sort(out.begin(), out.end(), [](const CatalogEntry& a, const CatalogEntry& b) {
+        return std::tie(a.mod, a.context, a.text) < std::tie(b.mod, b.context, b.text);
+    });
+    return out;
+}
+
+CatalogReport TranslationCatalog::ExportMissing(const std::filesystem::path& outDir, const TranslationTable& table,
+                                                const std::filesystem::path& optionsXml,
+                                                const std::filesystem::path& gameDir)
 {
     CatalogReport report;
     report.outDir = outDir.string();
 
-    std::map<std::string, std::vector<const CatalogEntry*>> grouped;
     std::vector<CatalogEntry> missing;
+    if (!optionsXml.empty()) {
+        report.mods = ParseActiveModPaths(optionsXml, gameDir).size();
+        std::vector<CatalogEntry> catalog = BuildCatalog(optionsXml, gameDir, table, nullptr);
+        for (auto& entry : catalog) {
+            if (!entry.translated && entry.context.rfind("@", 0) != 0 &&
+                !ContainsNonLatinScript(entry.text)) {
+                missing.push_back(std::move(entry));
+            }
+        }
+    }
+    // Merge runtime observations that were not already found by the static scan.
     {
         std::lock_guard<std::mutex> lock(mutex_);
+        std::set<std::string> known;
+        for (const auto& entry : missing) {
+            known.insert(entry.text);
+        }
         for (const auto& kv : observations_) {
+            if (known.count(kv.first)) {
+                continue;
+            }
             CatalogEntry entry;
             entry.text = kv.first;
             entry.origin = kv.second.origin;
             entry.mod = kv.second.mod;
+            entry.context = "runtime";
             entry.hits = kv.second.hits;
             if (const char* translated = table.Lookup(entry.text)) {
                 entry.translated = true;
@@ -938,27 +1282,76 @@ CatalogReport TranslationCatalog::ExportMissing(const std::filesystem::path& out
     }
     report.missing = missing.size();
     std::sort(missing.begin(), missing.end(), [](const CatalogEntry& a, const CatalogEntry& b) {
-        return std::tie(a.origin, a.text) < std::tie(b.origin, b.text);
+        return std::tie(a.mod, a.origin, a.text) < std::tie(b.mod, b.origin, b.text);
     });
-    for (const auto& entry : missing) {
-        grouped[entry.origin].push_back(&entry);
+    // Deduplicate identical source strings within each mod while keeping the highest hit count.
+    std::vector<CatalogEntry> deduped;
+    deduped.reserve(missing.size());
+    std::map<std::pair<std::string, std::string>, size_t> seen;
+    for (auto& entry : missing) {
+        auto key = std::make_pair(entry.mod, entry.text);
+        auto it = seen.find(key);
+        if (it != seen.end()) {
+            deduped[it->second].hits = std::max(deduped[it->second].hits, entry.hits);
+            continue;
+        }
+        seen.emplace(std::move(key), deduped.size());
+        deduped.push_back(std::move(entry));
     }
+    missing = std::move(deduped);
+    report.missing = missing.size();
 
-    std::string txt = "# Untranslated UI strings observed by DK2 Translation Framework.\n"
-                      "# Rename/copy this file into translations/<lang>/ and fill in the values.\n"
-                      "# Keep %s/%d placeholders and any ##id suffix.\n";
-    std::string tsv = TsvLine({"source_text", "origin", "mod", "hits"});
-    for (const auto& kv : grouped) {
-        txt += "\n# === " + kv.first + " (" + std::to_string(kv.second.size()) + ") ===\n";
+    std::map<std::string, std::vector<const CatalogEntry*>> byMod;
+    for (const auto& entry : missing) {
+        byMod[entry.mod].push_back(&entry);
+    }
+    std::string txt = "# Untranslated mod UI strings (DK2 Translation Framework).\n"
+                      "# Copy \"source\"=value lines into translations/<lang>/ and fill in the values.\n"
+                      "# Keep %s/%d placeholders and any ##id suffix. Per-mod files are in missing_by_mod\\.\n";
+    std::string tsv = TsvLine({"source_text", "mod", "mod_name", "origin", "context", "hits"});
+    for (const auto& kv : byMod) {
+        std::string label = kv.first;
+        if (!kv.second.front()->modName.empty() && kv.second.front()->modName != kv.first) {
+            label += " (" + kv.second.front()->modName + ")";
+        }
+        txt += "\n# === " + label + " (" + std::to_string(kv.second.size()) + ") ===\n";
+        std::string perMod = WriteTemplateFileHeader();
         for (const CatalogEntry* entry : kv.second) {
-            txt += QuoteCatalogKey(entry->text) + "=\n";
-            tsv += TsvLine({entry->text, entry->origin, entry->mod, std::to_string(entry->hits)});
+            std::string line = QuoteCatalogKey(entry->text) + "=\n";
+            txt += line;
+            perMod += line;
+            tsv += TsvLine({entry->text, entry->mod, entry->modName, entry->origin, entry->context,
+                            std::to_string(entry->hits)});
+        }
+        if (!kv.first.empty()) {
+            WriteFileBytes(outDir / "missing_by_mod" / (kv.first + ".txt"), perMod, false);
         }
     }
+
     std::error_code ec;
     std::filesystem::create_directories(outDir, ec);
     WriteFileBytes(outDir / "missing_keys.txt", txt, false);
     WriteFileBytes(outDir / "missing_keys.tsv", tsv, true);
+    if (!optionsXml.empty()) {
+        std::vector<CatalogEntry> unlocalized = CollectMissingLocalizationKeys(optionsXml, gameDir);
+        std::string locTxt = "# Enabled-mod @key entries with an English source but no localized value.\n"
+                             "# Copy \"@key=value\" lines into your localization/*.txt file and fill in the values.\n";
+        std::map<std::string, std::vector<const CatalogEntry*>> locByMod;
+        for (const auto& entry : unlocalized) {
+            locByMod[entry.mod].push_back(&entry);
+        }
+        for (const auto& kv : locByMod) {
+            std::string label = kv.first;
+            if (!kv.second.front()->modName.empty() && kv.second.front()->modName != kv.first) {
+                label += " (" + kv.second.front()->modName + ")";
+            }
+            locTxt += "\n# === " + label + " (" + std::to_string(kv.second.size()) + ") ===\n";
+            for (const CatalogEntry* entry : kv.second) {
+                locTxt += "@" + entry->context.substr(1) + "=\n";
+            }
+        }
+        WriteFileBytes(outDir / "missing_localization.txt", locTxt, false);
+    }
     return report;
 }
 

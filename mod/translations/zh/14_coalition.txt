@@ -1,0 +1,35 @@
+# JSOTF / Coalition Forge (Workshop 3862783839) - Simplified Chinese
+
+"+ Add Squad"=+ 添加小队
+"Add an existing squad to this deployment."=将已有小队加入本次部署。
+"Added Squads"=已添加小队
+"Clear Saved"=清除已保存
+"Clear this map's saved squads. Current deployment and other maps are unchanged."=清除本张地图已保存的小队。当前部署与其他地图不受影响。
+"Close roster"=关闭花名册
+"Drag to move"=拖动以移动
+"Join Mission"=加入任务
+"Mission Squads"=任务小队
+"Next page"=下一页
+"Next squad"=下一支小队
+"Original"=原版
+"Previous page"=上一页
+"Previous squad"=上一支小队
+"Show squads in this mission. Select a name to view its roster or remove an added squad."=显示本任务中的小队。点击名称可查看花名册或移除已添加的小队。
+"Show this squad in the deployment panel."=在部署面板中显示此小队。
+"Withdraw this added squad and stop adding it on this map."=撤回此新增小队，且不再在本图自动加入。
+"Withdraw this squad from the mission and remove it from this map's saved formation."=将该小队撤出任务，并从本图已保存编队中移除。
+"×"=×
+"‹"=‹
+"›"=›
+"Coalition Forge positions 1"=Coalition Forge 位置 1
+"Could not copy the deployment panel."=无法复制部署面板。
+"JSOTF"=JSOTF
+"No added squads"=暂无新增小队
+"No eligible squad members to add."=没有可添加的合格小队成员。
+"Original Squad"=原小队
+"Saved squads cleared for this map."=已清除本张地图保存的小队。
+"Select a squad to view its roster"=选择小队以查看其花名册
+"The joint force is full."=联合部队已满。
+"The roster layout template is missing."=缺少花名册布局模板。
+"This squad has no eligible members."=该小队没有符合条件的成员。
+"This squad is already in the joint force."=该小队已在联合部队中。

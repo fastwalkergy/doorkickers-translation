@@ -149,6 +149,9 @@ XmlRewriteResult RewriteXmlText(const char* data, size_t length, const Translati
         auto copyUntil = [&](const char* terminator, size_t termLen, size_t from) -> bool {
             size_t end = std::string(data + from, length - from).find(terminator);
             if (end == std::string::npos) {
+                // Unterminated construct: copy the remaining bytes verbatim instead of truncating the document.
+                out.append(data + from, length - from);
+                i = length;
                 return false;
             }
             out.append(data + from, end + termLen);

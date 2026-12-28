@@ -45,6 +45,11 @@ struct CatalogReport {
 // PE section names, numeric/hex tokens and strings with control characters.
 bool IsTranslatableText(const std::string& text);
 
+// Stricter filter for source UI strings offered to translators (runtime misses and DLL .rdata literals).
+// Requires capitalized human-readable text and rejects CJK/already-localized text, timestamps, key names,
+// CRT/POSIX diagnostics, log format strings and CamelCase API identifiers.
+bool IsLikelyUiText(const std::string& text);
+
 // Quotes a source string for the framework's translation file format ("source"=value).
 std::string QuoteCatalogKey(const std::string& key);
 
@@ -79,8 +84,12 @@ class TranslationCatalog {
     CatalogReport ExportAll(const std::filesystem::path& optionsXml, const std::filesystem::path& gameDir,
                             const std::filesystem::path& outDir, const TranslationTable& table);
 
-    // Writes missing_keys.txt ("source"= format with origin comments) and missing_keys.tsv from runtime misses.
-    CatalogReport ExportMissing(const std::filesystem::path& outDir, const TranslationTable& table);
+    // Writes missing_keys.txt / .tsv plus missing_by_mod\*.txt. Pass optionsXml and gameDir to also scan all
+    // enabled mods statically (so mods whose UI was never opened still show up); omit them for runtime-only output.
+    // With a static scan, also writes missing_localization.txt for @key entries lacking a Chinese translation.
+    CatalogReport ExportMissing(const std::filesystem::path& outDir, const TranslationTable& table,
+                                const std::filesystem::path& optionsXml = {},
+                                const std::filesystem::path& gameDir = {});
 
   private:
     struct Observation {

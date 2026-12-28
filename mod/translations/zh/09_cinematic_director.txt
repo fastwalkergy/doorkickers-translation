@@ -71,3 +71,14 @@
 "Tilt down"=向下俯仰
 "Zoom in"=放大
 "Zoom out"=缩小
+"CRD"=CRD
+"Cinematic Replay Director settings"=电影化回放导演设置
+"Could not frame this pair. Showing the replay overview."=无法构图该组合，改为显示回放总览。
+"Could not register the replay settings button."=无法注册回放设置按钮。
+"Ctrl + Shift + 1-9: Save tracking group | Alt + 0: Track all"=Ctrl + Shift + 1-9：保存追踪分组 | Alt + 0：追踪全部
+"Press a key...##"=请按键...##
+"Squad tracking %s."=小队追踪：%s。
+"Squad tracking key received before the camera lens was ready."=镜头尚未就绪时收到小队追踪按键。
+"Squad tracking key received before the viewport was ready."=视口尚未就绪时收到小队追踪按键。
+"Squad tracking key received outside a running mission or replay."=未在任务或回放运行中收到小队追踪按键。
+"Squad tracking key received while a game menu is open."=游戏菜单打开时收到小队追踪按键。
