@@ -1,0 +1,225 @@
+# era's Lights and Lasers (Workshop 3822339454) - Simplified Chinese
+# ImGui settings window + per-trooper HUD tooltips. Keep %%s placeholders and any ##id suffix unchanged.
+
+# Window / title / tabs
+"era's Lights and Lasers settings"=era 的灯光与激光设置
+"era's Lights and Lasers##dk2ml_vlasers"=era 的灯光与激光##dk2ml_vlasers
+"era's Lights and Lasers version %s, built %s"=era 的灯光与激光版本 %s，构建于 %s
+"Close"=关闭
+"Controls"=控制
+"Lasers"=激光
+"Lights"=灯光
+"Guns"=枪械
+"Behaviors"=交战行为
+"Color"=颜色
+"Brightness"=亮度
+"Range"=照射距离
+"Flicker"=闪烁
+"none"=无
+"none yet"=暂无
+"Beam cone"=光锥
+"Light Spot"=聚光灯
+"Light style"=灯光样式
+"Laser position"=激光位置
+"Behavior mode"=行为模式
+"Behavior on lasers"=激光交战行为
+"Behavior on lights"=灯光交战行为
+"Off"=关闭
+"Blue"=蓝色
+"Green"=绿色
+"Red"=红色
+"Cyan"=青色
+"Magenta"=洋红
+"Orange"=橙色
+"Pink"=粉色
+"Purple"=紫色
+"White"=白色
+"Yellow"=黄色
+"Custom"=自定义
+"Steady on"=常亮
+"Strobe"=频闪
+"added"=已添加
+"removed"=已移除
+
+# Controls / key binding
+"Per-trooper lasers and lights (buttons in the right-click menu)"=按队员独立控制激光与灯光（右键菜单中显示按钮）
+"Toggle lasers"=切换激光
+"Toggle lights"=切换灯光
+"Change##%s"=更改##%s
+"%s: press a key or mouse button (Esc cancels)..."=%s：请按下一个按键或鼠标按键（Esc 取消）...
+"Laser and light on/off buttons in each trooper's right-click menu, and the keys work per trooper. Choices last for the mission"=每名队员右键菜单中显示激光与灯光开关按钮，快捷键也按队员生效。选择在本任务内有效
+
+# Shared position sliders
+"Laser position (guns without their own)"=激光位置（适用于没有独立设置的枪械）
+"Light position (guns without their own)"=灯光位置（适用于没有独立设置的枪械）
+"Above / below barrel##%s"=枪管上方 / 下方##%s
+"Left / right of barrel##%s"=枪管左侧 / 右侧##%s
+"Start behind muzzle"=枪口后方起点
+"Behind muzzle"=枪口后方
+"up and right are positive, down and left negative"=向上和向右为正，向下和向左为负
+
+# Laser styles
+"Visible lasers (without night vision)"=可见激光（未开夜视）
+"IR lasers (with night vision)"=红外激光（开启夜视）
+"Active right now##%s"=当前已开启##%s
+"On at mission start##%s"=任务开始时开启##%s
+"Color##%s"=颜色##%s
+"Custom color##%s"=自定义颜色##%s
+"Beam thickness##%s"=光束粗细##%s
+"Beam strength##%s"=光束强度##%s
+"Dot brightness##%s"=光点亮度##%s
+"Dot size##%s"=光点大小##%s
+"Visible lasers on at mission start"=任务开始时开启可见激光
+"IR lasers on at mission start"=任务开始时开启红外激光
+"The beam's and the dot's color"=光束与光点的颜色
+"Used when Color is Custom"=颜色设为「自定义」时生效
+"The beam's width, relative to the game's"=光束宽度，相对于游戏原版
+"How opaque the beam is, relative to the game's"=光束不透明度，相对于游戏原版
+"How bright the dot's light is, relative to the game's; 0 hides it"=光点亮度，相对于游戏原版；0 为隐藏
+"The dot's size, relative to the game's"=光点大小，相对于游戏原版
+"Missions start with visible lasers on. Off: turn them on with the key or per trooper"=任务开始时可见激光为开启。关闭后可用快捷键或队员按钮打开
+"Missions start with IR lasers on, as in the stock game. Off: turn them on with the key or per trooper"=与原版一致，任务开始时红外激光为开启。关闭后可用快捷键或队员按钮打开
+"Starts the beam further back along the gun. For guns without their own position"=让光束起点沿枪身向后移动。适用于没有独立位置的枪械
+"Moves the beam and the dot sideways: right is positive, left negative. For guns without their own position"=横向移动光束与光点：向右为正，向左为负。适用于没有独立位置的枪械
+"Raises or lowers the beam and the dot: up is positive, down negative. For guns without their own position (set per gun in the Esc menu's window)"=上下移动光束与光点：向上为正，向下为负。适用于没有独立位置的枪械（可在 Esc 菜单窗口按枪械单独设置）
+"Turns the lasers in view on or off: IR with night vision on, visible with it off. With Per-trooper lasers: the selected trooper's, Shift for the whole team (none if the key is Shift itself)"=开关当前视角下的激光：开夜视时为红外激光，关夜视时为可见激光。启用「按队员独立控制」时仅作用于选中队员，按住 Shift 作用于全队（若快捷键本身为 Shift 则无效）
+
+# Tactical lights
+"Tactical lights"=战术灯
+"Walls block the lights (costs some performance)"=墙体遮挡灯光（会消耗一定性能）
+"Lights cast shadows, so they don't shine through walls. Costs some performance on maps with many shadowed lights"=灯光会投射阴影，不会穿透墙体。在阴影光源较多的地图上会消耗一定性能
+"Lights (with and without night vision)"=灯光（开/关夜视均显示）
+"Brightness##%s"=亮度##%s
+"Range##%s"=照射距离##%s
+"Beam width##%s"=光束宽度##%s
+"Flicker##%s"=闪烁##%s
+"Lens glow##%s"=镜片光晕##%s
+"Glow size##%s"=光晕大小##%s
+"Glow seen within##%s"=光晕可见角度##%s
+"Beam cone (stops at walls)##%s"=光锥（遇墙截止）##%s
+"Cone length##%s"=光锥长度##%s
+"Cone strength##%s"=光锥强度##%s
+"Lights on at mission start"=任务开始时开启灯光
+"The light's color"=灯光颜色
+"How bright the light is; the maps' own spot lights are about 1 to 2.5"=灯光亮度；地图自带聚光灯约为 1 至 2.5
+"How far the light reaches"=灯光照射距离
+"The light cone's full width"=光锥的总角度
+"A subtle variation in brightness; 0 = constant"=亮度的轻微波动；0 为恒定
+"The lens glow's size"=镜片光晕大小
+"A glow at the light, so a trooper with the light on stands out"=灯源处的光晕，让开灯的队员更醒目
+"How far off the beam's direction the camera still sees the glow, as with a real lens; 180 = from everywhere. The stock camera looks mostly down, so small angles rarely show it"=偏离光束方向多少度内仍能看到光晕，模拟真实镜头；180 为任意角度可见。原版视角偏俯视，因此小角度很少能看到
+"A visible cone of light from the lens, stopping at walls"=从镜片射出的可见光锥，遇墙截止
+"How far the visible cone reaches (at most to the wall)"=可见光锥的延伸距离（最多到墙面）
+"How bright the visible cone is"=可见光锥的亮度
+"Moves the light back along the gun. For guns without their own light position"=让灯光沿枪身向后移动。适用于没有独立灯光位置的枪械
+"Moves the light sideways: right is positive, left negative. For guns without their own light position"=横向移动灯光：向右为正，向左为负。适用于没有独立灯光位置的枪械
+"Raises or lowers the light: up is positive, down negative. For guns without their own light position (set per gun in the Esc menu's window)"=上下移动灯光：向上为正，向下为负。适用于没有独立灯光位置的枪械（可在 Esc 菜单窗口按枪械单独设置）
+"Turns the tactical lights on or off, seen with and without night vision. With Per-trooper lasers and lights: the selected trooper's, Shift for the whole team"=开关战术灯，开/关夜视均可见。启用「按队员独立控制」时仅作用于选中队员，按住 Shift 作用于全队
+
+# Guns tab
+"Override position for specific guns. Select a trooper to edit."=按枪械单独覆盖位置。选中一名队员后编辑。
+"Selected gun"=当前枪械
+"No trooper selected"=未选中队员
+"The selected trooper holds no gun"=选中队员未持枪
+"Gun: %s"=枪械：%s
+"Laser capable##gunlaser"=配备激光##gunlaser
+"Light capable##gunlight"=配备灯光##gunlight
+"(the game gives it one)"=（游戏原版自带）
+"(the game gives it none)"=（游戏原版没有）
+"(set for this gun)"=（此枪械已单独设置）
+"(follows the laser)"=（跟随激光设置）
+"Gun specific laser position##gun"=此枪械独立激光位置##gun
+"Gun specific light position##gunlightpos"=此枪械独立灯光位置##gunlightpos
+"Not a firearm: no laser or light"=非枪械：无激光或灯光
+"Customized guns (laser position)"=已自定义的枪械（激光位置）
+"Customized guns (light position)"=已自定义的枪械（灯光位置）
+"Customized guns (laser capability override)"=已自定义的枪械（激光能力覆盖）
+"Customized guns (light override)"=已自定义的枪械（灯光能力覆盖）
+"%s: laser %s"=%s：激光%s
+"%s: light %s"=%s：灯光%s
+"Remove##%s"=移除##%s
+
+# Behaviors tab
+"Visual only: enemies don't react."=仅视觉效果：敌人不会对此作出反应。
+"Engagement behavior"=交战行为
+"Engagement behavior on at mission start"=任务开始时开启交战行为
+"Troopers start with the engagement behavior on. Off: turn it on per trooper in the right-click menu (with Per-trooper lasers and lights)"=任务开始时队员的交战行为为开启。关闭后可在右键菜单按队员开启（需启用「按队员独立控制」）
+"Behavior while engaging a target, on:"=交战目标时启用：
+"Troopers strobe their laser, or keep it on, while engaging"=队员交战时闪烁激光或保持常亮
+"Troopers strobe their light, or keep it on, while engaging"=队员交战时闪烁灯光或保持常亮
+"Laser##%s"=激光##%s
+"Light##%s"=灯光##%s
+"Mode##%s"=模式##%s
+"Only if the laser/light is already on##%s"=仅当激光/灯光已开启时##%s
+"Start when aiming at a seen enemy##%s"=瞄准可见敌人时开始##%s
+"otherwise from the first shot"=否则从第一枪开始
+"Engaging starts when a trooper aims at an enemy it can see, before the first shot. Off: shots only"=队员瞄准可见敌人时即开始交战（在开第一枪之前）。关闭后仅在开火时触发
+"Aim held for##%s"=持续瞄准##%s
+"How long a trooper must keep aiming at an enemy it sees before it counts: sweeping past one doesn't"=队员需持续瞄准可见敌人多久才计入：扫过目标不算
+"Keep the behavior after##%s"=交战后保持##%s
+"How long engaging lasts after the last shot or sighting"=最后一次开火或目击后，交战状态持续多久
+"Strobe speed##%s"=频闪速度##%s
+"Blinks per second in Strobe mode"=频闪模式下每秒闪烁次数
+"Strobe: blinks while engaging. Steady on: stays on while engaging, then back to its switch"=频闪：交战时闪烁。常亮：交战时保持开启，结束后恢复原开关状态
+"Without night vision"=未开夜视
+"With night vision"=开启夜视
+"Engagement behavior without night vision"=未开夜视时的交战行为
+"Engagement behavior with night vision"=开启夜视时的交战行为
+
+# Reset
+"Reset all settings##reset"=重置全部设置##reset
+"Click again to reset all settings##reset"=再次点击以重置全部设置##reset
+
+# Per-trooper HUD tooltips (vlasers_unit.xml)
+"Visible laser: off. Click to turn it on for this trooper"=可见激光：关闭。点击为此队员开启
+"Visible laser: on. Click to turn it off for this trooper"=可见激光：开启。点击为此队员关闭
+"Visible laser: this trooper's gun has none"=可见激光：此队员的枪械无激光
+"IR laser: off. Click to turn it on for this trooper"=红外激光：关闭。点击为此队员开启
+"IR laser: on. Click to turn it off for this trooper"=红外激光：开启。点击为此队员关闭
+"IR laser: this trooper's gun has none"=红外激光：此队员的枪械无激光
+"Light: off. Click to turn it on for this trooper"=灯光：关闭。点击为此队员开启
+"Light: on. Click to turn it off for this trooper"=灯光：开启。点击为此队员关闭
+"Light: this trooper's gun has none"=灯光：此队员的枪械无灯光
+"Engagement behavior: off. Click to turn it on for this trooper"=交战行为：关闭。点击为此队员开启
+"Engagement behavior: on. Click to turn it off for this trooper"=交战行为：开启。点击为此队员关闭
+"Engagement behavior: none set (check Lasers and Lights settings)"=交战行为：未设置（请检查激光与灯光设置）
+
+# Short option labels on the dk2ml native-mods settings page (no ##id suffix)
+"Per-trooper lasers and lights"=按队员独立控制激光与灯光
+"Walls block the lights"=墙体遮挡灯光
+"Above / below barrel"=枪管上方 / 下方
+"Left / right of barrel"=枪管左侧 / 右侧
+"Light above / below barrel"=灯光：枪管上方 / 下方
+"Light behind muzzle"=灯光：枪口后方
+"Light left / right of barrel"=灯光：枪管左侧 / 右侧
+"Custom color: blue"=自定义颜色：蓝色
+"Custom color: green"=自定义颜色：绿色
+"Custom color: red"=自定义颜色：红色
+"Beam thickness"=光束粗细
+"Beam strength"=光束强度
+"Dot brightness"=光点亮度
+"Dot size"=光点大小
+"Beam width"=光束宽度
+"Lens glow"=镜片光晕
+"Glow size"=光晕大小
+"Glow seen within"=光晕可见角度
+"Cone length"=光锥长度
+"Cone strength"=光锥强度
+"Only if the laser/light is already on"=仅当激光/灯光已开启时
+"Start when aiming at a seen enemy"=瞄准可见敌人时开始
+"Aim held for"=持续瞄准
+"Keep the behavior after"=交战后保持
+"Strobe speed"=频闪速度
+
+# Remaining option tooltips
+"Missions start with lights on. Off: turn them on with the key or per trooper"=任务开始时开启灯光。关闭后可用快捷键或队员按钮打开
+"Only lasers and lights already switched on take part. Off: engaging lights up ones switched off too"=仅已开启的激光和灯光参与。关闭后，交战时也会点亮原本关闭的灯光
+# printf vararg strings and format templates
+"%s: %.1f cm %s, %.1f cm back"="%s：%.1f cm %s，向后 %.1f cm"
+"%s: %.1f cm %s, %.1f cm back, %.1f cm %s"="%s：%.1f cm %s，向后 %.1f cm，%.1f cm %s"
+"up"=上
+"down"=下
+"%.0f deg"=%.0f 度
+"%.1f Hz"=%.1f 赫兹
+"%.2f s"=%.2f 秒
+"%.1f m"=%.1f 米

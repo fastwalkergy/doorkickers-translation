@@ -1,0 +1,9 @@
+<Mod
+	title="DK2 Translation Framework"
+	description="Loads external UTF-8 translation files and translates the dk2ml Modloader screen, game GUI text and plugin ImGui windows at runtime. Requires the Door Kickers 2 Modloader (dk2ml.dll and dbghelp.dll in the game folder)."
+	author="GYXS (孤影)"
+	tags="Other"
+	changeNotes=""
+	languageMod=""
+	gameVersion="116"
+/>

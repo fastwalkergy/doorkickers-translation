@@ -1,0 +1,97 @@
+Door Kickers 2 Plugin - Non-Commercial Open-Source Attribution License
+《破门而入2》DLL 插件非商业性开源署名协议
+
+(Inspired by / 参考基准: CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 GYXS (孤影). All rights reserved.
+版权所有 (c) 2026 GYXS（孤影）。保留所有权利。
+
+================================================================================
+1. Grant of Permission | 授权范围
+================================================================================
+[EN] Subject to the terms of this License, permission is hereby granted, free of
+charge, to any person obtaining a copy of this software, source code, and
+associated documentation files (the "Plugin"), to view, study, copy, modify,
+compile, and redistribute the Plugin (including compiled DLL binaries) solely
+for non-commercial purposes.
+
+[ZH] 在遵守本协议全部条款的前提下，特此免费授予任何获得本软件、源代码及
+相关文档（以下简称“本插件”）副本的个人或组织，在仅限非商业用途的范围内，
+享有查看、学习、复制、修改、编译及再分发本插件（含编译后的 DLL 文件）的权限。
+
+================================================================================
+2. Non-Commercial Use Only | 禁止商业用途
+================================================================================
+[EN] Commercial use of the Plugin or any derivative work is strictly prohibited
+without prior written permission from the original author. Prohibited commercial
+uses include, but are not limited to:
+  (a) Selling the Plugin or derivative versions directly or indirectly;
+  (b) Bundling the Plugin into paid mod packs, paid subscriptions, or paid
+      client/server services;
+  (c) Using the Plugin for paid commissions, ad-monetized download portals, or
+      any revenue-generating distribution.
+
+[ZH] 未经原作者事先书面许可，严禁将本插件或其任何衍生作品用于商业用途。
+禁止的商业行为包括但不限于：
+  (a) 直接或间接出售本插件或其修改版本；
+  (b) 将本插件打包进付费整合包、付费订阅或付费客户端/服务端服务；
+  (c) 将本插件用于付费定制、带广告盈利的下载引流页面，或任何以营利为目的的
+      分发行为。
+
+================================================================================
+3. Share-Alike & Open Source Requirement | 开源与相同方式共享（强制公开衍生源码）
+================================================================================
+[EN] Any modified version, fork, or derivative plugin built upon this Plugin
+must remain open-source under this exact same License. You must publicly provide
+the complete corresponding source code in an accessible location alongside any
+compiled DLL release. Closed-source forks or binary-only derivative releases
+are strictly prohibited.
+
+[ZH] 基于本插件进行的任何修改、分支或衍生开发，均须继续沿用本协议保持开源。
+在发布任何编译后的衍生 DLL 文件时，必须同步在可公开访问的位置提供其完整的
+对应源代码。严禁闭源二次开发或仅发布二进制衍生版本。
+
+================================================================================
+4. Attribution & Redistribution Notice | 署名与再发布声明
+================================================================================
+[EN] Any redistribution, re-upload, mirroring, or derivative release on any
+platform must prominently retain and display:
+  (a) Original author attribution: GYXS (孤影);
+  (b) A direct link to the original repository or official release page:
+      https://github.com/fastwalkergy/doorkickers-translation;
+  (c) A clear statement indicating whether and what modifications were made;
+  (d) A complete copy of this License file.
+
+[ZH] 在任何平台进行转载、搬运、镜像分发或发布衍生版本时，必须在显眼位置
+完整保留并注明以下内容：
+  (a) 原作者署名：GYXS（孤影）；
+  (b) 原项目仓库或官方发布页链接：https://github.com/fastwalkergy/doorkickers-translation；
+  (c) 明确说明是否进行过修改，以及具体的修改内容摘要；
+  (d) 本协议文件的完整副本。
+
+================================================================================
+5. Third-Party & Platform Terms | 第三方依赖与平台规则
+================================================================================
+[EN] This License applies only to the original code written for this Plugin. It
+does not supersede the Door Kickers 2 EULA, modding platform terms (e.g., Steam
+Workshop, NexusMods), or licenses of third-party libraries and frameworks used
+by the Plugin.
+
+[ZH] 本协议仅适用于本插件中由原作者编写的代码部分，不取代《破门而入2》游戏
+最终用户许可协议（EULA）、各 Mod 托管平台规则（如 Steam 创意工坊、NexusMods），
+亦不取代本插件所引用第三方库或框架自身的开源协议。
+
+================================================================================
+6. Disclaimer of Warranty & Limitation of Liability | 免责声明与责任限制
+================================================================================
+[EN] THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, GAME CRASHES, SAVE DATA CORRUPTION,
+OR OTHER LIABILITY, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE PLUGIN OR
+THE USE OR OTHER DEALINGS IN THE PLUGIN.
+
+[ZH] 本插件按“原样”提供，不附带任何明示或默示的担保，包括但不限于适销性、
+特定用途适用性及不侵权担保。在任何情况下，作者均不对因使用、修改、分发本插件
+或其相关操作所引发的任何索赔、损害、游戏崩溃、存档损坏或其他任何责任承担
+赔偿义务。

@@ -1,0 +1,59 @@
+# DK2 Translation Framework - dk2ml loader UI (Simplified Chinese)
+# Format: "source English"=translation. Keep %s/%d placeholders and any ## ID suffix unchanged.
+
+# Main menu / screen titles
+@menu_generic_back=返回
+"MODLOADER"=模组加载器
+"MOD SETTINGS"=模组设置
+"Modloader"=模组加载器
+"Plugins: what loaded, settings"=插件：加载状态与设置
+"Restart the game to apply your plugin changes"=重启游戏以应用插件更改
+
+# Loader page info
+"Runs mods that contain code (DLLs). Workshop mods only run with your permission, asked again when they change."=用于运行包含代码（DLL）的模组。创意工坊模组仅在获得你的许可后运行，并在代码变更时再次询问。
+"If a plugin keeps the game from starting, set enabled=0 in AppData\\Local\\KillHouseGames\\DoorKickers2\\dk2ml\\dk2ml.ini."=如果某个插件导致游戏无法启动，请在 AppData\Local\KillHouseGames\DoorKickers2\dk2ml\dk2ml.ini 中设置 enabled=0。
+"If a plugin keeps the game from starting, set enabled=0 in AppData\\Local\\KillHouseGames\\dk2ml.ini."=如果某个插件导致游戏无法启动，请在 AppData\Local\KillHouseGames\dk2ml.ini 中设置 enabled=0。
+"None of your enabled mods contain native code."=你已启用的模组中都不包含原生代码。
+"Mods menu changes are read from options.xml (this game version's mod list wasn't found)."=模组菜单的更改从 options.xml 读取（未找到当前游戏版本的模组列表）。
+
+# Page buttons
+"Workshop page"=创意工坊页面
+"Mod folder"=模组文件夹
+"Settings folder"=设置文件夹
+"Open dk2ml.log"=打开 dk2ml.log
+
+# Mod status
+"Loaded"=已加载
+"Not loaded: disabled in the Mods menu"=未加载：已在模组菜单中禁用
+"Switched off when you disabled it: restart the game to run it again"=已关闭：你将其禁用了，重启游戏后可再次运行
+"Switched off: you disabled it in the Mods menu (restart the game to unload it fully)"=已关闭：你在模组菜单中禁用了它（重启游戏可完全卸载）
+"Enabled after the game started: restart the game (it may ask first)"=游戏启动后才启用：请重启游戏（可能会先询问许可）
+"Enabled after the game started: restart the game to load it"=游戏启动后才启用：请重启游戏以加载
+"Not loaded: not in your mods folder or the Workshop"=未加载：不在你的模组文件夹或创意工坊中
+"Failed to start (see dk2ml.log)"=启动失败（见 dk2ml.log）
+"Crashed and was switched off for this session"=已崩溃，并在本次会话中被关闭
+"Couldn't be loaded (see dk2ml.log)"=无法加载（见 dk2ml.log）
+"Not loaded: its files couldn't be read"=未加载：无法读取其文件
+
+# Settings placeholders and key capture
+"This mod has no settings."=此模组没有设置项。
+"Its settings, if it has any, show here while it runs."=其设置项（如有）会在运行时显示在这里。
+"Press a key (Esc cancels)"=请按下一个按键（Esc 取消）
+"Middle mouse"=鼠标中键
+"Mouse 4 (back)"=鼠标 4（后退）
+"Mouse 5 (forward)"=鼠标 5（前进）
+"Restart the game to apply your plugin changes."=重启游戏以应用插件更改。
+
+# DK2 Translation Framework's own settings row
+"Translation Framework"=翻译框架
+"Translation"=翻译包
+"Switch translation pack and reload it immediately without restarting"=切换翻译包并立即热重载，无需重启游戏
+"Auto (game language)"=自动（跟随游戏语言）
+"Reload translations"=重新加载翻译
+"Reloads translation files from disk without restarting the game"=从磁盘重新加载翻译文件，无需重启游戏
+"Open translations folder"=打开翻译文件夹
+"Open the user translations folder, where you can add or edit <lang>/*.txt files"=打开用户翻译文件夹，可在其中添加或编辑 <lang>/*.txt 文件
+"Export all mod texts"=导出所有模组文本
+"Export every enabled mod's strings to _export\\ (catalog.tsv, template.txt, by_mod\\*.txt) for translators"=将当前所有启用模组的文本导出到 _export\\（catalog.tsv、template.txt、by_mod\\*.txt），供各语言译者直接翻译
+"Export missing keys"=导出未译文本
+"Write observed untranslated strings with their source mod to missing_keys.txt / .tsv"=把运行时收集到的未译文本及其来源模组写入 missing_keys.txt / .tsv

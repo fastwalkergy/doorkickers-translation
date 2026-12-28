@@ -1,0 +1,38 @@
+# Model Pool Limit Fix (3853305288), Going In Blind Rake5000 Extension (3852972910), Modern Technologies: ML Expansion (3854076225), See Through Wall Squad Cutout (3848709034), Tilted Camera AO (3861191851)
+
+# Model Pool Limit Fix
+"Model Pool Limit Fix"=模型池上限修复
+"Model Pool Limit Fix (restart game to apply)"=模型池上限修复（重启游戏生效）
+"Enable Model Pool Expansion"=启用模型池扩容
+"Expands CModelLibrary pool past the 244 MB vanilla cap. Restart game to apply."=将 CModelLibrary 池容量扩展到原版 244 MB 上限之上。重启游戏生效。
+"Pool Size Tier"=池容量档位
+"Low - 1024 MB"=低 - 1024 MB
+"Med - 2048 MB"=中 - 2048 MB
+"High - 3840 MB"=高 - 3840 MB
+"Enabled"=已启用
+"Custom Pool Size (MB)"=自定义池容量（MB）
+"Used when Pool Size Tier is set to Custom (safe 32-bit range: 256 - 3840 MB)."=当池容量档位设为「自定义」时生效（32 位安全范围：256 - 3840 MB）。
+"Reset Defaults"=恢复默认
+"Restores recommended Med - 2048 MB tier. Restart game to apply."=恢复推荐的中档 - 2048 MB。重启游戏生效。
+"Low=1G / Med=2G (Recommended) / High=3.75G max safe / Custom slider. Restart game to apply."=低=1G / 中=2G（推荐）/ 高=3.75G 安全上限 / 自定义滑块。重启游戏生效。
+
+# Going In Blind Rake5000 Extension
+"Going In Blind Rake5000 Extension"=Going In Blind Rake5000 扩展
+"Enable Going In Blind Extension"=启用 Going In Blind 扩展
+"Applies immediately and is remembered between game sessions. The DLL remains loaded."=立即生效并在后续游戏会话中保留。DLL 保持加载状态。
+
+# Modern Technologies: ML Expansion
+"Modern Technologies: ML Expansion"=现代科技：ML 扩展
+"Thermal view key"=热成像视角按键
+"Switches the thermal picture on and off in a mission, on any map"=在任务中任意地图切换热成像画面开关
+"Thermal sights see through smoke"=热成像瞄具可穿透烟雾
+"MT-SPECTRE Thermal Optic"=MT-SPECTRE 热成像瞄具
+
+# See Through Wall Squad Cutout
+"Squad Cutout"=队友穿墙轮廓
+"Enable squad cutout"=启用队友穿墙轮廓
+"Toggle cutout"=切换穿墙轮廓
+"Turn the effect on or off in a mission or replay."=在任务或回放中开关此效果。
+
+# Tilted Camera AO Shadow Fix
+"Tilted Camera AO"=倾斜镜头 AO 修复

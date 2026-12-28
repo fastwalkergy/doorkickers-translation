@@ -1,0 +1,22 @@
+# Whitelist: only .gitignore, LICENSE, README*.md, src/, dk2ml/, mod/ are tracked.
+# Both "/dir" and "/dir/" negations are needed so VS Code's explorer recognizes the folder too.
+/*
+!.gitignore
+!/LICENSE
+!/README.md
+!/README_zh.md
+!/src
+!/src/
+!/dk2ml
+!/dk2ml/
+!/mod
+!/mod/
+
+# Build artifacts inside allowed folders must never be committed.
+*.obj
+*.lib
+*.exp
+*.pdb
+*.dll
+*.res
+*.rc

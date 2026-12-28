@@ -1,0 +1,53 @@
+# Euphoria Ragdolls (Workshop 3846600279) - Simplified Chinese
+"Euphoria Ragdolls"=Euphoria 布娃娃物理
+"Ragdolls on death"=死亡时启用布娃娃
+"Killed humans collapse physically instead of playing a canned death clip"=被击杀的角色改为物理倒地，不再播放预设死亡动画
+"Adaptive reactions"=自适应反应
+"Adapt steps, knee drops, bracing and body contact to posture and momentum. Applies to new reactions."=根据姿态与动量调整踉跄、屈膝、支撑与身体接触。对新反应生效。
+"Advanced (physics)"=高级（物理）
+"Body mass"=身体质量
+"Mass of an average-size human (bigger or smaller units scale with their size)"=中等体型角色的质量（体型更大或更小的单位按体型缩放）
+"Max simulating ragdolls"=最大同时模拟布娃娃数
+"Hit push"=受击推力
+"Flinch on hits"=受击退缩
+"Flinch strength"=退缩强度
+"Stagger on hits"=受击踉跄
+"Living humans jolt away from non-lethal hits, as long as the game's own hurt clip"=存活角色受非致命命中时会猛然避开（需游戏自带受伤动画可用）
+"Sliding friction"=滑动摩擦
+"Static friction"=静摩擦
+"Grip while sliding (never above static friction)"=滑动时的抓地力（不会超过静摩擦）
+"Angular damping"=角阻尼
+"How fast spinning and flailing dies down"=旋转与挥动衰减的快慢
+"Linear damping"=线性阻尼
+"Relaxed arm pull"=放松手臂牵引
+"Dead arms drift gently towards a relaxed pose (shoulders forward, elbows bent) instead of resting over the head. Gravity still wins. 0 = off (v1.2 feel); 3 = default"=死后双臂缓慢移向放松姿态（肩部前收、手肘弯曲），而非搭在头上；仍受重力影响。0 = 关闭（v1.2 手感）；3 = 默认
+"Catch fall"=撑地防摔
+"Shoulder resistance"=肩部阻力
+"Shoulders stiffen in the last 10° before their limit instead of stopping dead. 0 = off; 50 = default"=肩部在达到极限前最后 10° 时绷紧，而非骤然停住。0 = 关闭；50 = 默认
+"How hard living humans jolt and stagger on a hit. 1 = default; the jolt is capped at 35° of spine bend. Stun reactions are not scaled"=存活角色受击时猛然避开与踉跄的强度。1 = 默认；冲击幅度上限为脊柱弯曲 35°。不影响眩晕反应
+"Muscle tone after death"=死后肌肉张力
+"Muscle fade time"=肌肉张力消退时间
+"Muscle tone: head/neck"=肌肉张力：头/颈
+"Muscle tone: trunk"=肌肉张力：躯干
+"Muscle tone: arms"=肌肉张力：手臂
+"Muscle tone: legs"=肌肉张力：腿部
+"Joint realism (soft limits)"=关节真实感（软限制）
+"Zone weight: head/spine"=部位权重：头/脊柱
+"Zone weight: torso"=部位权重：躯干
+"Zone weight: legs"=部位权重：腿部
+"Rest threshold"=静止阈值
+"Explosion force"=爆炸作用力
+"Critical hit limp chance"=暴击软瘫概率
+"Relative weight of instant limp reactions on non-critical kills only"=仅影响非致命击杀时瞬间软瘫反应的相对权重
+"Relative weight of leg buckling, including non-limp critical kills"=腿部发软的相对权重，包含非软瘫的致命击杀
+"Relative weight of crumpling after a short hold, including non-limp critical kills"=短暂支撑后瘫倒的相对权重，包含非软瘫的致命击杀
+"Head-shot tensing chance"=爆头抽搐概率
+"Clutch wound chance"=捂伤概率
+"Stumble when stunned"=眩晕时踉跄
+"Flashbangs and frags: stunned humans stagger around dazed, shield their eyes and flail, or duck, as long as the game's stun"=闪光弹与破片手雷：眩晕角色会迷糊踉跄、遮眼挥臂或下蹲（需游戏眩晕动画可用）
+"Stun duck chance"=眩晕下蹲概率
+"Share of stunned humans that duck instead of stumbling"=眩晕角色选择下蹲而非踉跄的比例
+"Verbose log"=详细日志
+"Log every hit, death and ragdoll to dk2ml.log (for bug reports). Errors are always logged"=将每次命中、死亡与布娃娃记录到 dk2ml.log（便于报错）；错误始终记录
+"Reset to defaults"=恢复默认
+"settings reset to defaults"=设置已恢复默认

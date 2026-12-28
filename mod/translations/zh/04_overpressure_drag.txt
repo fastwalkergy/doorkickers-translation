@@ -1,0 +1,20 @@
+# OVERPRESSURE: Drag (Workshop 3856062039) - Simplified Chinese
+"OVERPRESSURE Drag"=OVERPRESSURE 拖拽
+"Dragger slowdown"=拖拽者减速
+"How much slower the dragger moves"=拖拽者移动速度降低幅度
+"Blood trail"=血迹拖痕
+"The dragged body leaves a smear of blood along the floor"=被拖动的身体会在地面留下血痕
+"Crouch while dragging"=拖拽时下蹲
+"The dragger crouches and backs away from the body (the game's crouched walk)"=拖拽者下蹲并倒退移动（使用游戏原版蹲姿行走）
+"Sidearm while dragging"=拖拽时拔出副武器
+"The dragger draws their sidearm and turns to shoot enemies they see"=拖拽者拔出副武器并转身射击看到的敌人
+"Incapacitation in every mode"=所有模式均可击倒
+"Operators can be downed instead of killed outside the campaign (the game's own chance)"=战役以外模式中队员也可被击倒而非直接击杀（沿用游戏原版概率）
+"Enemies can be downed"=敌人可被击倒
+"A lethal hit can leave a bad guy downed instead of dead"=致命一击可使敌人倒地而非死亡
+"Enemy downed chance"=敌人击倒概率
+"How often a lethal hit downs a bad guy instead of killing them"=致命命中使敌人倒地而非死亡的频率
+"Enemies drag their wounded"=敌人拖拽伤员
+"A nearby bad guy who sees no operator comes and drags a downed one away, then gets them back up with 10 health (OVERPRESSURE Medical treats them instead when ticked)"=附近未发现队员的敌人会过来拖走倒地同伴，并以 10 点生命扶起（若勾选 OVERPRESSURE Medical 则由其治疗）
+"Debug"=调试
+"They go down as if hit, alive, to be dragged or revived."=使其像中弹一样倒地但保持存活，以便被拖拽或救起。

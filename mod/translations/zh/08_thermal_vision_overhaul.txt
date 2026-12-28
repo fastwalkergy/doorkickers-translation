@@ -1,0 +1,20 @@
+# Thermal Vision Overhaul (Workshop 3854741479) - Simplified Chinese
+"Thermal Vision Overhaul"=热成像全面改造
+"Blue Vector NVG Flip"=Blue Vector 夜视仪翻转
+"Cosmetic only. Raise or lower compatible Blue Vector goggles. Default N. Choosing the thermal key swaps the bindings."=纯外观功能。升降兼容的 Blue Vector 护目镜。默认 N 键。选择热成像按键会交换绑定。
+"Toggle thermal vision"=切换热成像视觉
+"Toggle thermals for the selected operator regardless of goggle position or equipment. Default B. Choosing the NVG key swaps the bindings."=无视护目镜位置或装备，为选中队员开关热成像。默认 B 键。选择夜视仪按键会交换绑定。
+"Thermal style"=热成像样式
+"Display smoke contacts in false color or with detailed orange or light blue contours in missions and replays."=在任务与回放中以伪彩色或细致橙色/浅蓝轮廓显示烟雾中的目标。
+"Traditional (false color)"=传统（伪彩色）
+"BNVD-F (Orange)"=BNVD-F（橙色）
+"Ecoti (Blue)"=Ecoti（蓝色）
+"Choose BV eye glow color"=选择 Blue Vector 目镜发光颜色
+"Choose a color for Blue Vector goggles. Drag down the brightness strip for a dimmer glow."=为 Blue Vector 护目镜选择发光颜色。向下拖动亮度条可调暗辉光。
+"Blue Vector Eye Glow"=Blue Vector 目镜辉光
+"Restore each Blue Vector model's original glow color."=恢复各 Blue Vector 模型的原始发光颜色。
+"THERMAL ON"=热成像 开
+"THERMAL OFF"=热成像 关
+"Thermal: settings folder unavailable"=热成像：设置文件夹不可用
+"TVO: unable to open pause panel"=TVO：无法打开暂停面板
+"TVO: color picker unavailable"=TVO：调色器不可用
