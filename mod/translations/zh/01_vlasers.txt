@@ -1,4 +1,4 @@
-# era's Lights and Lasers (Workshop 3822339454) - Simplified Chinese
+# era's Lights and Lasers (Workshop 3822339454) / Light Blind fork (Workshop 3865620245) - Simplified Chinese
 # ImGui settings window + per-trooper HUD tooltips. Keep %%s placeholders and any ##id suffix unchanged.
 
 # Window / title / tabs

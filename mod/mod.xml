@@ -1,9 +1,37 @@
 <Mod
 	title="DK2 Translation Framework"
-	description="Loads external UTF-8 translation files and translates the dk2ml Modloader screen, game GUI text and plugin ImGui windows at runtime. Requires the Door Kickers 2 Modloader (dk2ml.dll and dbghelp.dll in the game folder)."
+	description="DK2 Translation Framework（dk2_i18n）
+
+面向《破门而入 2》（Door Kickers 2，v1.16）的通用实时汉化框架，基于 dk2ml API v3（需 dk2ml 2.1.0）。读取外部 UTF-8 文本，在运行时替换 dk2ml Modloader 设置页、游戏 GUI XML 及各类插件 ImGui 窗口中的硬编码英文。
+
+特性
+- 译者/玩家无需编译 DLL：修改 .txt 后在设置页手动点重载即可。
+- 一键导出全部模组文本：扫描 options.xml 中所有已启用模组的 localization/*.txt、GUI XML 与 DLL 字符串，输出 catalog.tsv（Excel 可直接打开）、template.txt、by_mod\&lt;模组ID\&gt;.txt，方便不同语言译者分工。
+- missing_keys 未译收集：按来源模块与命中次数记录未命中文本，可直接改名作为译文文件使用；内置读数/符号/字体测试样本噪音过滤，支持 ignore.txt 自定义屏蔽。
+- 语言自动跟随游戏，也可在 Modloader 设置页手动切换；玩家覆盖目录优先于模组自带译文。
+- 内置 15 个热门模组简体中文译文（共 1321 条词条，含框架界面），并持续更新。
+
+安装
+- 游戏根目录需有 dk2ml.dll 与 dbghelp.dll。
+- 将本模组放入 %LOCALAPPDATA%\KillHouseGames\DoorKickers2\mods_upload\dk2_i18n\（含 mod.xml、translations\、native\dk2_i18n.dll），或订阅创意工坊。
+- 在 Mods 菜单启用后完全退出并从 Steam 重启（原生 DLL 仅在启动时加载），首次按提示允许代码运行。
+- Modloader 设置页出现 Translation Framework 区即成功。
+
+已内置汉化的模组
+请前往 GitHub 查看：https://github.com/fastwalkergy/doorkickers-translation/blob/main/translationList.md
+
+另：00_core.txt 汉化 dk2ml Modloader 设置页与本框架自身的全部界面文本。其他未覆盖的模组可用「Export all mod texts」自行生成模板翻译，无需改代码。
+
+许可与源码
+作者：GYXS（孤影）· 非商业性开源署名协议（参考 CC BY-NC-SA 4.0），完整条款见 LICENSE。
+GitHub 源码：https://github.com/fastwalkergy/doorkickers-translation
+
+English
+DK2 Translation Framework (dk2_i18n) is a runtime translation plugin for Door Kickers 2 (v1.16) built on dk2ml API v3. It replaces hardcoded English in the dk2ml Modloader settings page, game GUI XML and plugin ImGui windows with external UTF-8 translation files, and exports all texts from enabled mods for translators. Built-in translations cover 15 popular mods plus the framework UI (1321 entries) and are updated regularly. See README.md on GitHub for the full English guide."
 	author="GYXS (孤影)"
-	tags="Other"
-	changeNotes=""
+	tags="Translation,Native DLL code"
+	changeNotes="补全 era's Lights and Lasers (Light Blind) 简体中文译文（含背身惊动等新选项、轮盘槽位名与键位名）；更新内置模组列表与词条统计（15 个模组，1321 条词条，含框架界面）。"
 	languageMod=""
 	gameVersion="116"
+	ugcId="3864897450"
 />
