@@ -1,4 +1,4 @@
-1. era's Lights and Lasers（Light Blind 改版）
+1. era's Lights and Lasers / Light Blind - Tactical Dazzle（Light Blind 改版）
 原版：https://steamcommunity.com/sharedfiles/filedetails/?id=3822339454
 改版：https://steamcommunity.com/sharedfiles/filedetails/?id=3865620245
 

@@ -1,4 +1,4 @@
-# era's Lights and Lasers (Workshop 3822339454) / Light Blind fork (Workshop 3865620245) - Simplified Chinese
+# era's Lights and Lasers (Workshop 3822339454) / Light Blind - Tactical Dazzle (Workshop 3865620245) - Simplified Chinese
 # ImGui settings window + per-trooper HUD tooltips. Keep %%s placeholders and any ##id suffix unchanged.
 
 # Window / title / tabs
@@ -160,7 +160,6 @@
 "How long engaging lasts after the last shot or sighting"=最后一次开火或目击后，交战状态持续多久
 "Strobe speed##%s"=频闪速度##%s
 "Blinks per second in Strobe mode"=频闪模式下每秒闪烁次数
-"Strobe: blinks while engaging. Steady on: stays on while engaging, then back to its switch"=频闪：交战时闪烁。常亮：交战时保持开启，结束后恢复原开关状态
 "Without night vision"=未开夜视
 "With night vision"=开启夜视
 "Engagement behavior without night vision"=未开夜视时的交战行为
@@ -240,23 +239,15 @@
 # Light blinding (tactical light dazzle)
 "era's Lights and Lasers"=era 的灯光与激光
 "Light blinds"=灯光致盲
-"How long an enemy stays stunned when the beam runs across its eyes and it looks into the light (the state a flashbang puts enemies in); 0 = off. Walls block it and a turned back doesn't count. A steady light dazzles once per exposure; the Engagement behavior's Strobe keeps re-dazzling. Strobe light in view without the beam on the eyes (a glance) gives the share set below"=光束扫过眼睛且对方看向灯光时，敌人被眩晕的时长（与原版闪光弹造成的状态相同）；0 为关闭。墙体可阻挡，背对不算。常亮灯光每次暴露只致盲一次；开启「交战行为」的频闪时会持续致盲。频闪灯光出现在视野中但光束未命中眼睛（余光）时，按下方的比例计算时长
-"Panic fire chance"=惊慌乱射概率
-"Percent chance that a blinded enemy carrying a gun fires wildly in a random direction instead of being stunned; 0 = never"=被致盲且持枪的敌人改为朝随机方向胡乱射击（而非被眩晕）的百分比概率；0 为从不
 "Glance targets per flash"=每次闪光余光目标数
-"How many humans at most a strobe light seen in view (a glance: light in the cone, beam not on the eyes) dazzles at once, per the glance window below; 0 = no limit. Direct eye hits are not limited"=频闪灯光出现在视野中（余光：灯光在光锥内，但光束未命中眼睛）时，每个统计窗口内最多致盲多少人，窗口见下方「余光统计窗口」；0 为不限。直接命中眼睛不受此限制
 "Light blinds teammates"=灯光致盲队友
-"Also dazzle the player's own troopers; off: the light only blinds enemies, like the flashbang (friendly fire off)"=同时致盲玩家自己的队员；关闭时灯光只致盲敌人，与原版闪光弹一致（关闭友伤）
 "Teammates wear goggles"=队友佩戴护目镜
-"When teammates are blinded: they wear eye protection, ignore glances and take half the time from a direct eye hit; off: teammates are dazzled exactly like enemies"=开启「灯光致盲队友」时生效：队友佩戴护目装备，免疫余光，直接命中眼睛的时长减半；关闭时队友与敌人一样被致盲
 "Alert enemies lit from behind"=背身被照时惊动敌人
-"A light that covers an enemy's turned back alerts it: it turns and investigates the light; off: only a face hit dazzles it"=灯光照到敌人背面时会惊动它：敌人会转身调查灯光来源；关闭后仅正面照射才会致盲
 "Shout chance"=喊叫概率
-"Percent chance that a dazzled human shouts (a voiceline) when the blind is applied; 0 = silent"=被致盲的人附加致盲时发出喊叫（语音台词）的百分比概率；0 为不出声
 "Glance blind time"=余光致盲时长
 "A glance (strobe in view, beam off the eyes) lasts this percent of a direct eye hit's blind"=余光（频闪在视野中、光束未命中眼睛）的致盲时长占直接命中眼睛时长的百分比
 "Eye hit radius"=眼睛命中半径
-"The beam has to pass within this of the eye point to count as an eye hit; wider also makes glancing impossible closer to the eyes"=光束与眼睛点的距离小于此值才判定为命中眼睛；调大后也会让靠近眼睛的余光无法触发
+"Extra tolerance around the beam axis: if the eye point is within this distance of the beam, it also counts as a direct eye hit; usually leave at 0.3 m"=光束轴线的额外容差：眼睛点与光束距离小于此值时也直接判定为命中眼睛；通常保持 0.3 米即可
 "Facing cone"=受光朝向角
 "The human must look within this angle of the light to be blinded; a turned back isn't"=目标朝向与灯光方向的夹角小于此值才会被致盲；背对不算
 "Steady light settles after"=常亮适应时间
@@ -265,17 +256,53 @@
 "Distance from the light where the blind is full strength; it shortens with distance beyond this"=在此距离内致盲时长为满值；超出后时长随距离缩短
 "Blind left at range edge"=射程边缘残留致盲
 "Percent of the blind left at the light's range edge (distance falloff); 100 = no falloff"=在灯光射程边缘仍保留的致盲时长百分比（距离衰减）；100 为不衰减
-"Panic fire distance min"=惊慌乱射距离下限
-"Panic wild fire: nearest distance from the enemy to the random point it fires at"=惊慌乱射：随机射击点距敌人的最近距离
-"Panic fire distance max"=惊慌乱射距离上限
-"Panic wild fire: farthest distance from the enemy to the random point it fires at"=惊慌乱射：随机射击点距敌人的最远距离
 "Eye height fallback"=眼睛高度回退值
 "Eye height above the feet, used when the game's eye position can't be read"=无法读取游戏眼位时使用的眼睛离地高度
 "Glance body height"=余光身体高度
-"Height above the feet of the body point the light cone has to cover for a glance"=余光判定时光锥需覆盖的身体点离地高度
+"Internal geometry tolerance: height above the feet of the body point the light cone has to cover for a glance; normally leave at 1.0 m"=内部几何容差：余光判定时光锥需覆盖的身体点离地高度；通常保持 1.0 米即可
 "Strobe re-dazzle interval"=频闪重复致盲间隔
 "Minimum time between two re-dazzles of the same human by a strobing light"=频闪灯光对同一人两次致盲之间的最短时间
 "Glance budget window"=余光统计窗口
 "Glance targets per flash counts per this many seconds (a new window starts when it ends)"=「每次闪光余光目标数」按此时长（秒）统计，窗口结束后重新计数
 "Copy the original mod's settings"=复制原版模组的设置
-"Copies the original era's Lights and Lasers settings.ini into this version's new settings file (light_blind\\settings.ini) and reloads it"=把原版 era's Lights and Lasers 的 settings.ini 复制到本改版的新的设置文件（light_blind\\settings.ini）并重新加载
+
+# Light Blind - Tactical Dazzle sync (Auto / Random strobe / current option texts)
+"Light Blind - Tactical Dazzle settings"=Light Blind - Tactical Dazzle 设置
+"Light Blind - Tactical Dazzle##dk2_lightblind"=Light Blind - Tactical Dazzle##dk2_lightblind
+"Light Blind - Tactical Dazzle version %s, built %s"=Light Blind - Tactical Dazzle 版本 %s，构建于 %s
+"Auto"=自动
+"Random strobe"=随机爆闪
+"Auto: picks Strobe or Random strobe each time a trooper engages. Steady on: stays on while engaging. Strobe: fixed-rate blink. Random strobe: varies the blink rate each cycle"=自动：每次进入交战时随机选择频闪或随机爆闪。常亮：交战时保持开启。频闪：固定频率闪烁。随机爆闪：每个周期随机变化闪烁频率
+"Random strobe min speed"=随机爆闪最低频率
+"Minimum blink rate in Random strobe mode"=随机爆闪模式下的最低闪烁频率
+"Random strobe max speed"=随机爆闪最高频率
+"Maximum blink rate in Random strobe mode"=随机爆闪模式下的最高闪烁频率
+"Random strobe min Hz##%s"=随机爆闪最低频率##%s
+"Random strobe max Hz##%s"=随机爆闪最高频率##%s
+"How long an enemy stays stunned when the beam runs across its eyes and it looks into the light (the state a flashbang puts enemies in); 0 = off. Walls block it and a turned back doesn't count. A steady light dazzles once per exposure; the Engagement behavior's Strobe keeps re-dazzling. Strobe light in view without the beam on the eyes (a glance) gives the share set below"=光束扫过眼睛且目标看向灯光时，敌人被眩晕的时长（与原版闪光弹造成的状态相同）；0 为关闭。墙体可阻挡，背对不算。常亮灯光每次暴露只致盲一次；开启「交战行为」的频闪时会持续致盲。频闪灯光出现在视野中但光束未命中眼睛（余光）时，按下方的比例计算时长
+"How many humans at most a strobe light seen in view (a glance: light in the cone, beam not on the eyes) dazzles at once, per the glance window below; 0 = no limit. Direct eye hits are not limited"=频闪灯光出现在视野中（余光：灯光在光锥内，但光束未命中眼睛）时，每个统计窗口内最多致盲多少人，窗口见下方「余光统计窗口」；0 为不限。直接命中眼睛不受此限制
+"Also dazzle the player's own troopers; off: the light only blinds enemies, like the flashbang (friendly fire off)"=同时致盲玩家自己的队员；关闭时灯光只致盲敌人，与原版闪光弹一致（关闭友伤）
+"When teammates are blinded: they wear eye protection, ignore glances and take half the time from a direct eye hit; off: teammates are dazzled exactly like enemies"=开启「灯光致盲队友」时生效：队友佩戴护目装备，免疫余光，直接命中眼睛的时长减半；关闭时队友与敌人一样被致盲
+"A light that covers an enemy's turned back alerts it: it turns and investigates the light; off: only a face hit dazzles it"=灯光照到敌人背面时会惊动它：敌人会转身调查灯光来源；关闭后仅正面照射才会致盲
+"Percent chance that a newly dazzled human plays a shout (one of two blind cries at random), rolled once per new exposure; global cooldown 2.5 s, 8 s per enemy; 0 = silent"=被新致盲的人发出喊叫（从两段致盲语音中随机，且不连续重复）的百分比概率，每次新暴露判定一次；全局冷却 2.5 秒，同一敌人冷却 8 秒；0 为不出声
+"Back-alert shout chance"=背身惊动喊叫概率
+"Percent chance that an enemy newly alerted by a light on its turned back plays a shout (one of three voice clips at random), rolled once per new exposure; 0 = silent"=被灯光照到背面而新惊动的敌人发出喊叫（从三段语音中随机，且不连续重复）的百分比概率，每次新暴露判定一次；0 为不出声
+"AI surrender on blind chance"=普通敌人致盲投降概率
+"Percent chance that a regular enemy dazzled on a new exposure gives up at once and becomes arrestable; 0 = off. Arrest targets (HVT) always surrender when dazzled, regardless of this setting"=普通敌人每次新暴露被致盲时立即放弃并进入可逮捕状态的百分比概率；0 为关闭。HVT 等可逮捕目标被致盲时必定投降，不受此设置影响
+"Extra blind per extra light %"=多灯叠加致盲加成 %
+"Percent extra blind time for each additional trooper light actually dazzling the same target; 0 = off, total capped at 3x; only lights covering the target count"=同一目标被多盏队友灯光同时有效照射时，每多一盏灯额外增加的致盲时长百分比；0 为关闭，总上限 3 倍；只统计真正照到目标的灯光
+"Copy previous Light Blind settings"=复制上一版 Light Blind 设置
+"Copies the previous Light Blind version's settings.ini (dk2ml\\dk2_visible_lasers\\light_blind\\settings.ini) into this version's settings file (dk2ml\\dk2_lightblind\\settings.ini) and reloads it"=把上一版 Light Blind 的 settings.ini（dk2ml\\dk2_visible_lasers\\light_blind\\settings.ini）复制到本版本的设置文件（dk2ml\\dk2_lightblind\\settings.ini）并重新加载
+"Copies the original era's Lights and Lasers settings.ini (dk2ml\\dk2_visible_lasers\\settings.ini) into this version's settings file (dk2ml\\dk2_lightblind\\settings.ini) and reloads it"=把原版 era's Lights and Lasers 的 settings.ini（dk2ml\\dk2_visible_lasers\\settings.ini）复制到本版本的设置文件（dk2ml\\dk2_lightblind\\settings.ini）并重新加载
+
+# Settings group headers (Light Blind - Tactical Dazzle)
+"Light blinding"=灯光致盲
+"Light blinding - teammates"=灯光致盲：队友
+"Light blinding - reactions"=灯光致盲：反应
+"Settings import"=设置导入
+"Light blinding - advanced"=灯光致盲：高级
+
+# Debug logging
+"Debug"=调试
+"Debug logging"=调试日志
+"Write detailed Light Blind event logs to dk2ml.log (light hits, shouts, surrenders, replay saves). Off by default; errors and warnings are always logged"=把 Light Blind 的详细事件日志写入 dk2ml.log（灯光命中、喊叫、投降、回放保存等）。默认关闭；错误和警告始终会记录
