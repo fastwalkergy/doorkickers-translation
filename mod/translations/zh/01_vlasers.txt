@@ -306,3 +306,11 @@
 "Debug"=调试
 "Debug logging"=调试日志
 "Write detailed Light Blind event logs to dk2ml.log (light hits, shouts, surrenders, replay saves). Off by default; errors and warnings are always logged"=把 Light Blind 的详细事件日志写入 dk2ml.log（灯光命中、喊叫、投降、回放保存等）。默认关闭；错误和警告始终会记录
+
+# Assault-based light delay
+"Assault-based light delay"=按突击天赋决定开灯延迟
+"Slowest light-on delay"=最慢开灯延迟
+"Fastest light-on delay"=最快开灯延迟
+"Tactical lights take a moment to switch on; higher Assault Shooting skill and rank make it faster"=战术灯开启需要短暂延迟；突击射击天赋和军衔越高，开灯越快
+"Light-on delay for the lowest Assault Shooting skill (0 = instant)"=最低突击射击天赋对应的开灯延迟（0 为立即开启）
+"Light-on delay for the highest Assault Shooting skill (0 = instant)"=最高突击射击天赋对应的开灯延迟（0 为立即开启）

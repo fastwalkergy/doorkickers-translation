@@ -9,7 +9,7 @@
 - 一键导出全部模组文本：扫描 options.xml 中所有已启用模组的 localization/*.txt、GUI XML 与 DLL 字符串，输出 catalog.tsv（Excel 可直接打开）、template.txt、by_mod\&lt;模组ID\&gt;.txt，方便不同语言译者分工。
 - missing_keys 未译收集：按来源模块与命中次数记录未命中文本，可直接改名作为译文文件使用；内置读数/符号/字体测试样本噪音过滤，支持 ignore.txt 自定义屏蔽。
 - 语言自动跟随游戏，也可在 Modloader 设置页手动切换；玩家覆盖目录优先于模组自带译文。
-- 内置 15 个热门模组简体中文译文（共 1342 条词条，含框架界面），并持续更新。
+- 内置 15 个热门模组简体中文译文（共 1348 条词条，含框架界面），并持续更新。
 
 安装
 - 游戏根目录需有 dk2ml.dll 与 dbghelp.dll。
@@ -27,10 +27,10 @@
 GitHub 源码：https://github.com/fastwalkergy/doorkickers-translation
 
 English
-DK2 Translation Framework (dk2_i18n) is a runtime translation plugin for Door Kickers 2 (v1.16) built on dk2ml API v3. It replaces hardcoded English in the dk2ml Modloader settings page, game GUI XML and plugin ImGui windows with external UTF-8 translation files, and exports all texts from enabled mods for translators. Built-in translations cover 15 popular mods plus the framework UI (1342 entries) and are updated regularly. See README.md on GitHub for the full English guide."
+DK2 Translation Framework (dk2_i18n) is a runtime translation plugin for Door Kickers 2 (v1.16) built on dk2ml API v3. It replaces hardcoded English in the dk2ml Modloader settings page, game GUI XML and plugin ImGui windows with external UTF-8 translation files, and exports all texts from enabled mods for translators. Built-in translations cover 15 popular mods plus the framework UI (1348 entries) and are updated regularly. See README.md on GitHub for the full English guide."
 	author="GYXS (孤影)"
 	tags="Translation,Native DLL code"
-	changeNotes="同步 Light Blind - Tactical Dazzle 汉化：新增 Auto / 随机爆闪模式与频率设置、设置分类标题、多灯叠加、致盲投降、背身惊动喊叫等最新选项文案，更新设置迁移按钮与窗口标题；更新内置模组列表与词条统计（15 个模组，1342 条词条，含框架界面）。"
+	changeNotes="同步 Light Blind - Tactical Dazzle 汉化：新增 Auto / 随机爆闪模式与频率设置、设置分类标题、多灯叠加、致盲投降、背身惊动喊叫等最新选项文案，更新设置迁移按钮与窗口标题；更新内置模组列表与词条统计（15 个模组，1348 条词条，含框架界面）。"
 	languageMod=""
 	gameVersion="116"
 	ugcId="3864897450"
