@@ -158,6 +158,8 @@
 "How long a trooper must keep aiming at an enemy it sees before it counts: sweeping past one doesn't"=队员需持续瞄准可见敌人多久才计入：扫过目标不算
 "Keep the behavior after##%s"=交战后保持##%s
 "How long engaging lasts after the last shot or sighting"=最后一次开火或目击后，交战状态持续多久
+"Start when an enemy fires nearby##%s"=附近敌人开火时开始##%s
+"Nearby fire radius##%s"=附近开火触发半径##%s
 "Strobe speed##%s"=频闪速度##%s
 "Blinks per second in Strobe mode"=频闪模式下每秒闪烁次数
 "Without night vision"=未开夜视
@@ -214,10 +216,14 @@
 "Aim held for"=持续瞄准
 "Keep the behavior after"=交战后保持
 "Strobe speed"=频闪速度
+"Start when an enemy fires nearby"=附近敌人开火时开始
+"Nearby fire radius"=附近开火触发半径
 
 # Remaining option tooltips
 "Missions start with lights on. Off: turn them on with the key or per trooper"=任务开始时开启灯光。关闭后可用快捷键或队员按钮打开
 "Only lasers and lights already switched on take part. Off: engaging lights up ones switched off too"=仅已开启的激光和灯光参与。关闭后，交战时也会点亮原本关闭的灯光
+"Also start the behavior when an enemy fires within the radius below, even if this trooper is not aiming or shooting"=敌人在这名队员的触发半径内开火时也启动行为，即使该队员没有瞄准或开火
+"Distance within which enemy gunfire triggers the behavior"=敌人开火触发该行为的距离
 # printf vararg strings and format templates
 "%s: %.1f cm %s, %.1f cm back"="%s：%.1f cm %s，向后 %.1f cm"
 "%s: %.1f cm %s, %.1f cm back, %.1f cm %s"="%s：%.1f cm %s，向后 %.1f cm，%.1f cm %s"
@@ -234,6 +240,7 @@
 "%.2f s"=%.2f 秒
 "%.1f m"=%.1f 米
 "%.2f m"=%.2f 米
+"%.0f m"=%.0f 米
 "%.0f %%"=%.0f %%
 
 # Light blinding (tactical light dazzle)
@@ -289,6 +296,10 @@
 "Percent chance that an enemy newly alerted by a light on its turned back plays a shout (one of three voice clips at random), rolled once per new exposure; 0 = silent"=被灯光照到背面而新惊动的敌人发出喊叫（从三段语音中随机，且不连续重复）的百分比概率，每次新暴露判定一次；0 为不出声
 "AI surrender on blind chance"=普通敌人致盲投降概率
 "Percent chance that a regular enemy dazzled on a new exposure gives up at once and becomes arrestable; 0 = off. Arrest targets (HVT) always surrender when dazzled, regardless of this setting"=普通敌人每次新暴露被致盲时立即放弃并进入可逮捕状态的百分比概率；0 为关闭。HVT 等可逮捕目标被致盲时必定投降，不受此设置影响
+"Retreat after blind chance"=致盲后退避概率
+"Percent chance that a regular enemy dazzled on a new exposure briefly flees after recovering; 0 = off. HVT and surrendered enemies are unaffected"=普通敌人每次新暴露被致盲时，在眩晕结束后短暂逃跑的百分比概率；0 为关闭。HVT 和已投降敌人不受影响
+"Retreat duration"=退避持续时间
+"How long a dazzled enemy keeps fleeing after its stun ends"=被致盲的敌人在眩晕结束后继续逃跑的时长
 "Extra blind per extra light %"=多灯叠加致盲加成 %
 "Percent extra blind time for each additional trooper light actually dazzling the same target; 0 = off, total capped at 3x; only lights covering the target count"=同一目标被多盏队友灯光同时有效照射时，每多一盏灯额外增加的致盲时长百分比；0 为关闭，总上限 3 倍；只统计真正照到目标的灯光
 "Copy previous Light Blind settings"=复制上一版 Light Blind 设置
