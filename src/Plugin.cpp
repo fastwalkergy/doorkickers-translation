@@ -508,9 +508,21 @@ int XmlSetContentsPre(DK2ML_Regs* regs, void*)
     return DK2ML_CALL_ORIGINAL;
 }
 
+// GUI::Item hidden flag at +0x80 (verified in DoorKickers2.exe v1.16: GUI::Item::Hide sets it to 1, Show clears it).
+// Game and UI mods (Gear Management Overhaul, era's UI Enhancements) store equipment IDs in hidden StaticText
+// labels (#id) through ChangeText; translating those strings corrupts item lookups.
+bool IsHiddenGuiItem(const void* item)
+{
+    return item && *(reinterpret_cast<const unsigned char*>(item) + 0x80) != 0;
+}
+
 int StaticTextChangeTextPre(DK2ML_Regs* regs, void*)
 {
     try {
+        void* item = dk2ml::Arg<void*>(regs, 0);
+        if (IsHiddenGuiItem(item)) {
+            return DK2ML_CALL_ORIGINAL;
+        }
         const char* text = dk2ml::Arg<const char*>(regs, 1);
         if (!IsReadableCString(text)) {
             return DK2ML_CALL_ORIGINAL;

@@ -19,6 +19,7 @@
 "M4 Carbine"=M4 卡宾枪
 "NEXT"=下一个
 "PRESETS"=预设
+"RAC count applied"=已应用 RAC 计数
 "PREVIOUS"=上一个
 "Pants"=裤子
 "Paste into this slot"=粘贴到此栏位
@@ -37,6 +38,14 @@
 "Apply to current trooper"=应用到当前队员
 "Apply to matching troopers in unit"=应用到本单位符合条件的队员
 "Apply to whole unit"=应用到整个单位
+"Combined layout is missing slot %s."=组合布局缺少栏位 %s。
+"Could not bind the loadout preset button."=无法绑定装备预设按钮。
+"Could not capture this loadout."=无法捕获此装备配置。
+"Could not check slot compatibility."=无法检查栏位兼容性。
+"Could not delete the preset."=无法删除预设。
+"Could not read this equipment slot."=无法读取此装备栏位。
+"Could not rename the preset."=无法重命名预设。
+"Could not save the preset file."=无法保存预设文件。
 "Count"=数量
 "Crowbar"=撬棍
 "Delete selected"=删除选中

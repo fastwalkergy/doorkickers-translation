@@ -5,6 +5,7 @@
 "Added Squads"=已添加小队
 "Clear Saved"=清除已保存
 "Clear this map's saved squads. Current deployment and other maps are unchanged."=清除本张地图已保存的小队。当前部署与其他地图不受影响。
+"Cleared for this deployment only. Could not save."=已仅清除本次部署。无法保存。
 "Close roster"=关闭花名册
 "Drag to move"=拖动以移动
 "Join Mission"=加入任务

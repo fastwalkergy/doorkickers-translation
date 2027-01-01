@@ -47,3 +47,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3862783839
 
 15. Rake5000 QOL Tweaks
 https://steamcommunity.com/sharedfiles/filedetails/?id=3846437095
+
+16. Realistic Gameplay Overhaul
+https://steamcommunity.com/sharedfiles/filedetails/?id=3848314470

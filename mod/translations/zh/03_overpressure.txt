@@ -64,6 +64,10 @@
 "After an update changes the shaders, compile them ahead of the game on a thread of their own, so the game's own compile is quick. Off: the game compiles them alone, as before"=更新改变着色器后，在独立线程中提前于游戏编译，加快游戏自身编译速度。关闭：由游戏单独编译，与之前一致
 "Liller"=Liller
 "Pre-compile shaders"=预编译着色器
+"Preparing shaders"=正在准备着色器
+"Preparing shaders ."=正在准备着色器 .
+"Preparing shaders . ."=正在准备着色器 . .
+"Preparing shaders . . ."=正在准备着色器 . . .
 "Matrix"=Matrix
 "Open"=打开
 "Blender detail + flow"=混合器细节 + 流动

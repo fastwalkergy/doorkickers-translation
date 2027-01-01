@@ -74,6 +74,7 @@
 "Log penetration details"=记录穿透详情
 "Lowest camera-attenuation multiplier for sounds that follow camera attenuation (default 0.35x)"=随镜头衰减的音效最低衰减系数（默认 0.35 倍）
 "Master switch for armor penetration, shield blocking, blunt damage and limb damage fallback"=护甲穿透、盾牌格挡、钝击伤害与四肢伤害回退的总开关
+"Master switch for armor penetration, shield protection, blunt damage and limb damage fallback"=护甲穿透、盾牌防护、钝击伤害与四肢伤害回退的总开关
 "Master switch for cover return fire, suppression, crouch and door ambush"=掩体还击、压制、蹲伏与隔门伏击的总开关
 "Master switch: lower FHB sounds toward the edges of the camera view; hit and near-miss sounds have their own opt-outs"=总开关：靠近镜头画面边缘时降低 FHB 音效音量；命中与擦身音效可单独关闭此行为
 "Material impact volume (x)"=材质撞击音量（倍）
@@ -111,3 +112,5 @@
 "Wall breach shot table"=破墙射击表
 "Wall penetration"=穿墙
 "When off, blocked armor never converts to penetration"=关闭时，被护甲挡下的命中永远不会转为穿透
+"Write thr, pen, p, roll, base and final damage to dk2ml.log"=将穿甲值、穿透、p、掷骰、基础与最终伤害写入 dk2ml.log
+"Writes every crossed surface to dk2ml.log (for troubleshooting only)"=将每个穿过的表面写入 dk2ml.log（仅用于排障）
