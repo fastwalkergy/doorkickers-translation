@@ -246,11 +246,26 @@
 # Light blinding (tactical light dazzle)
 "era's Lights and Lasers"=era 的灯光与激光
 "Light blinds"=灯光致盲
+"Audio"=音频
+"Light switch sounds"=灯光开关音效
+"Play the click when a tactical light turns on or off and when automatic strobing starts or stops"=开灯/关灯以及自动频闪开始/结束时播放开关提示音
+"Blind cries"=致盲惨叫
+"Play an enemy cry when it is newly dazzled"=敌人被新致盲时播放惨叫
+"Back-alert shouts"=背身惊动喊叫
+"Play an enemy shout when it is alerted by a light on its turned back"=敌人被灯光照到背面而惊动时播放喊叫
+"Drop weapon shouts"=放下武器喊话
+"Play the trooper's Drop your weapon command when the automatic shout is issued"=开灯队员自动喊话触发时播放「Drop your weapon!」喊话
+"Blind algorithm"=致盲算法
+"Classic"=经典
+"Realistic"=拟真
+"Classic: uses the standard blind formula. Realistic: adds daytime roof and outdoor rules, summed multi-light illuminance, auto-focus center boost, dark-adaptation first flash, close-range afterimage, center gaze and light color factors; falls back to Classic if roof data is unavailable"=经典：使用标准致盲公式。拟真：加入白天屋顶与室外规则、多灯照度相加、自动聚光中心增强、暗适应首次闪光、近距离后像、中心凝视和灯光颜色系数；屋顶数据不可用时回退到经典
 "Glance targets per flash"=每次闪光余光目标数
 "Light blinds teammates"=灯光致盲队友
 "Teammates wear goggles"=队友佩戴护目镜
 "Alert enemies lit from behind"=背身被照时惊动敌人
 "Shout chance"=喊叫概率
+"Drop weapon shout"=放下武器喊话
+"The flashing trooper automatically shouts 'Drop your weapon!' on a new light hit on an enemy within 10 m; one shout covers new hits for 1.5 s, and the team waits 5 s between shouts. Direct or glance, skips surrendered or already stunned enemies; triples that enemy's surrender chance. Off: no command"=当新的灯光命中 10 米内敌人时（直射或余光均可），开灯队员自动喊出「Drop your weapon!」；一次喊话覆盖 1.5 秒内的新命中，全队两次喊话至少间隔 5 秒；跳过已投降或仍处于眩晕中的敌人；被喊话覆盖的敌人投降概率变为 3 倍；关闭则不喊话
 "Glance blind time"=余光致盲时长
 "A glance (strobe in view, beam off the eyes) lasts this percent of a direct eye hit's blind"=余光（频闪在视野中、光束未命中眼睛）的致盲时长占直接命中眼睛时长的百分比
 "Eye hit radius"=眼睛命中半径
@@ -299,7 +314,7 @@
 "Back-alert shout chance"=背身惊动喊叫概率
 "Percent chance that an enemy newly alerted by a light on its turned back plays a shout (one of three voice clips at random), rolled once per new exposure; 0 = silent"=被灯光照到背面而新惊动的敌人发出喊叫（从三段语音中随机，且不连续重复）的百分比概率，每次新暴露判定一次；0 为不出声
 "AI surrender on blind chance"=普通敌人致盲投降概率
-"Percent chance that a regular enemy dazzled on a new exposure gives up at once and becomes arrestable; 0 = off. Arrest targets (HVT) always surrender when dazzled, regardless of this setting"=普通敌人每次新暴露被致盲时立即放弃并进入可逮捕状态的百分比概率；0 为关闭。HVT 等可逮捕目标被致盲时必定投降，不受此设置影响
+"Percent chance that a regular enemy dazzled on a new exposure gives up at once and becomes arrestable; a Drop your weapon shout uses 3x this chance; 0 = off. Arrest targets (HVT) always surrender when dazzled"=普通敌人每次新暴露被致盲时立即放弃并进入可逮捕状态的百分比概率；被「Drop your weapon!」喊话覆盖时按此概率的 3 倍判定；0 为关闭。HVT 等可逮捕目标被致盲时必定投降
 "Retreat after blind chance"=致盲后退避概率
 "Percent chance that a regular enemy dazzled on a new exposure briefly flees after recovering; 0 = off. HVT and surrendered enemies are unaffected"=普通敌人每次新暴露被致盲时，在眩晕结束后短暂逃跑的百分比概率；0 为关闭。HVT 和已投降敌人不受影响
 "Retreat duration"=退避持续时间
