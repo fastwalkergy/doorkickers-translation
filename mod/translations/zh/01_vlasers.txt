@@ -278,8 +278,12 @@
 "Light Blind - Tactical Dazzle##dk2_lightblind"=Light Blind - Tactical Dazzle##dk2_lightblind
 "Light Blind - Tactical Dazzle version %s, built %s"=Light Blind - Tactical Dazzle 版本 %s，构建于 %s
 "Auto"=自动
+"Smart auto"=智能自动
+"Auto beam focus"=自动聚光
+"Focus distance"=聚光距离
 "Random strobe"=随机爆闪
 "Auto: picks Strobe or Random strobe each time a trooper engages. Steady on: stays on while engaging. Strobe: fixed-rate blink. Random strobe: varies the blink rate each cycle"=自动：每次进入交战时随机选择频闪或随机爆闪。常亮：交战时保持开启。频闪：固定频率闪烁。随机爆闪：每个周期随机变化闪烁频率
+"Auto: picks Strobe or Random strobe each time a trooper engages. Smart auto: steady for one far target, strobe/random for multiple or close targets. Steady on: stays on while engaging. Strobe: fixed-rate blink. Random strobe: varies the blink rate each cycle"=自动：每次进入交战时随机选择频闪或随机爆闪。智能自动：单个远目标使用常亮，多目标或近距离目标使用频闪/随机爆闪。常亮：交战时保持开启。频闪：固定频率闪烁。随机爆闪：每个周期随机变化闪烁频率
 "Random strobe min speed"=随机爆闪最低频率
 "Minimum blink rate in Random strobe mode"=随机爆闪模式下的最低闪烁频率
 "Random strobe max speed"=随机爆闪最高频率
@@ -325,3 +329,17 @@
 "Tactical lights take a moment to switch on; higher Assault Shooting skill and rank make it faster"=战术灯开启需要短暂延迟；突击射击天赋和军衔越高，开灯越快
 "Light-on delay for the lowest Assault Shooting skill (0 = instant)"=最低突击射击天赋对应的开灯延迟（0 为立即开启）
 "Light-on delay for the highest Assault Shooting skill (0 = instant)"=最高突击射击天赋对应的开灯延迟（0 为立即开启）
+"Automatically narrow the beam and extend its range for distant visible targets; keeps the wide beam up close or when no target is visible"=看到较远目标时自动收窄光束并延长射程；近距离或没有可见目标时保持宽光
+"Minimum distance to a visible target for automatic focused beam"=最近可见目标距离达到此值时自动使用聚光模式
+
+# Strobe heat and visual adaptation
+"Strobe thermal limit"=频闪过热限制
+"Continuous tactical-light strobing heats up the light; once overheated, strobing is disabled and the light falls back to steady on until it cools. Steady light and lasers are unaffected"=战术灯持续频闪会积累热量；过热后无法继续频闪，灯光自动退回常亮直到降温。正常常亮和激光不受影响
+"Strobe heat capacity"=过热所需连续频闪时间
+"Seconds of continuous tactical-light strobing from cold before the light overheats"=战术灯从冷态开始连续频闪多少秒后过热
+"Strobe cooling time"=过热降温时间
+"Seconds for a fully overheated light to cool back to cold while not strobing; strobing returns at 35% heat"=过热后停止频闪，从满热降到冷态所需秒数；热量降到 35% 即可再次频闪
+"Adapt after continuous blind"=持续致盲适应时间
+"Continuous strobing of the same human for this long triggers visual adaptation: no new dazzle until the current stun ends plus the recovery window; 0 = off"=对同一目标连续频闪照射达到此时长后触发视觉适应：当前眩晕结束并经过恢复窗口前不会再次被致盲；0 为关闭
+"Adaptation recovery window"=适应恢复窗口
+"After adaptation triggers, the human cannot be dazzled again for this long after its current stun ends"=触发适应后，目标的当前眩晕结束后这段时间内不会再次被致盲
