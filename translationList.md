@@ -50,3 +50,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3846437095
 
 16. Realistic Gameplay Overhaul
 https://steamcommunity.com/sharedfiles/filedetails/?id=3848314470
+
+17. Close Retention - CQB Stance
+https://steamcommunity.com/sharedfiles/filedetails/?id=3867750426
